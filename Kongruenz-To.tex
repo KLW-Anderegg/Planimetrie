@@ -1,0 +1,944 @@
+\documentclass[12pt]{scrartcl}
+
+%
+% Standardpackages 
+%
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amscd}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{fancyhdr}            % Fuss- und Kopfzeile
+\usepackage[utf8]{inputenc}
+\usepackage[c]{esvect}			 % Schöne Vektoren mit \vv{} 
+\usepackage{rotating}			 % Rotieren von Textabschnitten, Bildern. Für ganze Seiten -> lscape package
+\usepackage{tabularx}			 % Schöne Tabellen insb. fixe Tabellenbreite möglich
+	\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % linksbündig mit Breitenangabe
+	\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}} % zentriert mit Breitenangabe
+	\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}} % rechtsbündig mit Breitenangabe	
+\usepackage{diagbox}			 % Möglichkeit Zelle (1,1) in Tabelle mit Diagonale zu halbieren
+\usepackage{mathtools}			 % Für Dokumente mit viel math
+\usepackage{multirow}			 % Zusammenfassen von Zeilen bei Erstellung von Tabellen
+\usepackage{booktabs}			 % Gestaltung von Tabellen insb. horizontale Linien
+\usepackage{enumerate}			 % Nummerierung von Teilaufgaben
+\usepackage[usenames,dvipsnames]{xcolor} % Farbige Textboxen
+\usepackage[breakable, theorems, skins]{tcolorbox} % Farbige Textboxen
+\usepackage[outline]{contour} 	 % Für Boxen in Tikz
+\usepackage{ulem}				 % Verschiedene Möglichkeiten zum Unter- und Durchstreichen von Text
+\usepackage{MnSymbol}			 % Schönere underbrace
+\usepackage{setspace}			 % Für grösseren Zeilabstand (Lückentext)
+\usetikzlibrary{arrows, automata, patterns}% Für Graphen der Graphentheorie 
+\usepackage{arydshln}			 % horizontale und vertikale gestrichelte Linien bei Tabellen 
+\usepackage{hyperref}			 % Klickbare URLs einfügen
+\usepackage{cancel}
+
+% TikZ
+\usepackage{pgfplots}	
+\pgfplotsset{compat=1.8}
+\usepackage{pgf,tikz}
+\usetikzlibrary{arrows}
+
+
+
+%
+% Einrichtung Standard A4-Blatt
+%
+\pagestyle{fancy} \fancyhf{} \lhead{\small\textbf{ Mathematik 1. Klassen}} \rhead{\small \textbf{Dezember 2025}}
+\lfoot{{\textbf{ KS Im Lee}}  / H. Toggenburger\qquad }
+\rfoot{\small --\thepage --}
+\setlength{\headwidth}{17cm}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\oddsidemargin}{-0.5cm} \setlength{\topmargin}{-2cm}
+\setlength{\headheight}{0cm} \setlength{\footskip}{1cm}
+\setlength{\topskip}{0cm} \setlength{\textheight}{26.5cm}
+\setlength{\parindent}{0mm} \setlength{\fboxrule}{2pt}
+\setlength{\textwidth}{17cm} \setlength{\headsep}{1cm}
+
+
+
+%
+% Nützliche Commands 
+%
+\newcommand{\degre}{\ensuremath{^\circ}}
+
+\newtheoremstyle{mystyle}	           % name
+{}                                     % Space above
+{}                                     % Space below
+{}                            		   % Body font
+{}                                     % Indent amount
+{\bfseries\sffamily}                   % Theorem head font
+{}                                    % Punctuation after theorem head
+{-1mm}                             % Space after theorem head, ' ', or \newline
+{}                                     % Theorem head spec (can be left empty, meaning `normal')
+\theoremstyle{mystyle}
+\newtheorem{A}{Aufgabe}[section]
+\newtheorem{B}{L"osung zu Aufgabe}[]
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\ima}{im}
+
+
+% Vektoren
+\newcommand{\Ba}[1]{\begin{array}{#1}}
+\newcommand{\Ea}{\end{array}}
+\newcommand{\twovec}[2]{\mbox{$\left(\! \Ba{c} #1 \\ #2 \Ea\! \right)$}}
+\newcommand{\tvec}[3]{\mbox{$\left(\! \Ba{c} #1 \\ #2 \\ #3 \Ea\! \right)$}}
+\newcommand{\twomatrix}[4]{\mbox{$\left( \Ba{cc} #1 & #2 \\ #3 & #4 \Ea \right)$}}
+\newcommand{\smalltwomatrix}[4]{\mbox{$\left( \begin{smallmatrix} #1&#2\\#3&#4 \end{smallmatrix}\right)$}}
+\newcommand{\thmatrix}[9]{\mbox{$\left( \Ba{rrr} #1&#2&#3\\#4&#5&#6 \\ #7&#8&#9 \Ea \right)$}}
+\newcommand{\sthmatrix}[9]
+{\mbox{$\left( \begin{smallmatrix} #1&#2&#3\\#4&#5&#6 \\ #7&#8&#9 \end{smallmatrix}\right)$}}
+
+% Boxes
+\newcommand{\boxalign}[2][0.97\textwidth]{
+ \par\noindent\tikzstyle{mybox} = [draw=black,inner sep=6pt]
+ \begin{center}\begin{tikzpicture}
+  \node [mybox] (box){%
+   \begin{minipage}{#1}{\vspace{-5mm}#2}\end{minipage}
+  };
+ \end{tikzpicture}\end{center}
+}
+\newcommand*{\mybox}[1]{\framebox{\strut #1}}
+
+% Graue Boxen
+\DeclareRobustCommand{\highlight}[2][gray!20]{%
+\begin{tcolorbox}[   %% Adjust the following parameters at will.
+        breakable,
+        left=0pt,
+        right=0pt,
+        top=0pt,
+        bottom=0pt,
+        colback=#1,
+        colframe=#1,
+        width=\dimexpr\textwidth\relax, 
+        enlarge left by=0mm,
+        boxsep=5pt,
+        arc=0pt,outer arc=0pt,
+        ]
+        #2
+\end{tcolorbox}
+}
+
+
+\newcounter{eqn}
+\renewcommand*{\theeqn}{\alph{eqn})}
+\newcommand{\num}{\refstepcounter{eqn}\text{\theeqn}\quad}
+
+
+
+\begin{document}
+\renewcommand{\arraystretch}{0.75}
+	
+\setcounter{page}{1}
+\begin{center}\textbf{\large \textsf{Kongruenz und Winkel am Kreis}} \end{center}
+\vspace*{-0.1cm}\hrule\vspace*{0.6cm}
+
+\section{Winkel}
+\begin{minipage}{17cm}
+	\centering
+	\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm]
+		\clip(0.4017238078004233,-0.4862156822573118) rectangle (8.5,4.5);
+		\draw [shift={(4.818181818181818,2.090909090909091)},line width=0.8pt] (0,0) -- (-26.56505117707799:0.7624722635116439) arc (-26.56505117707799:15.945395900922858:0.7624722635116439) -- cycle;
+		\draw [shift={(4.818181818181818,2.090909090909091)},line width=0.8pt] (0,0) -- (15.945395900922858:0.7624722635116439) arc (15.945395900922858:153.434948822922:0.7624722635116439) -- cycle;
+		\draw [shift={(4.818181818181818,2.090909090909091)},line width=0.8pt] (0,0) -- (153.434948822922:0.7624722635116439) arc (153.434948822922:195.94539590092285:0.7624722635116439) -- cycle;
+		\draw [shift={(4.818181818181818,2.090909090909091)},line width=0.8pt] (0,0) -- (-164.05460409907712:0.7624722635116439) arc (-164.05460409907712:-26.565051177077994:0.7624722635116439) -- cycle;
+		\draw [line width=0.8pt] (1,1)-- (8,3);
+		\draw [line width=0.8pt] (1,4)-- (7,1);
+		\draw [line width=0.3pt] (7.41,2.83)-- (7,3.2);
+		\begin{scriptsize}
+		\draw (2.5,1) node[anchor=north west, rotate=0] {$\alpha$ und $\beta$ sind \textbf{Nebenwinkel}};
+		\draw (2.5,0.5) node[anchor=north west, rotate=0] {$\alpha$ und $\gamma$ sind \textbf{Scheitelwinkel}};
+%		\draw (3.5,4) node[anchor=north west, rotate=0] {};
+		\draw (3.5,3.6) node[anchor=north west, rotate=0] {gemeinsamer Schenkel von $\alpha$ und $\beta$};
+			\draw[color=black] (5.3,2.05) node {$\alpha$};
+			\draw[color=black] (4.8,2.5) node {$\beta$};
+			\draw[color=black] (4.25,2.1) node {$\gamma$};
+			\draw[color=black] (4.75,1.7058920753386613) node {$\delta$};
+		\end{scriptsize}
+	\end{tikzpicture}
+\end{minipage}
+
+\highlight{\minisec{Satz}
+	\begin{enumerate}[1)]
+		\item 	Nebenwinkel ergeben zusammen $180\degre$.
+		\item 	Scheitelwinkel sind gleich gross.
+	\end{enumerate}
+}
+
+\vfill
+
+\highlight{\minisec{Definition}
+	Ein paralleles Geradenpaar wird von einer dritten Geraden geschnitten. Wir definieren folgende Winkel:
+	
+	\begin{minipage}{17cm}
+		\centering
+		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm]
+			\clip(-1.4186843270228917,-2.737220261026) rectangle (14.12490741343417,7);
+			\draw [shift={(2.693311236660451,3.5644370788868174)},line width=0.8pt] (0,0) -- (-61.4824077714127:0.6648874793921746) arc (-61.4824077714127:18.434948822921996:0.6648874793921746) -- cycle;
+			\draw [shift={(1.7732449466418052,5.257748315547269)},line width=0.8pt] (0,0) -- (-61.482407771412745:0.6648874793921746) arc (-61.482407771412745:18.434948822922006:0.6648874793921746) -- cycle;
+			\draw [shift={(1.7978196635571606,0.2659398878523868)},line width=0.8pt] (0,0) -- (-161.565051177078:0.6648874793921746) arc (-161.565051177078:-62.05209154643146:0.6648874793921746) -- cycle;
+			\draw [shift={(2.6994549158892904,-1.4335150280369033)},line width=0.8pt] (0,0) -- (18.434948822922017:0.6648874793921746) arc (18.434948822922017:117.94790845356853:0.6648874793921746) -- cycle;
+			\draw [shift={(8.703279411022425,3.5677598036741416)},line width=0.8pt] (0,0) -- (18.434948822922017:0.6648874793921746) arc (18.434948822922017:117.59230672766198:0.6648874793921746) -- cycle;
+			\draw [shift={(7.813117644089696,5.271039214696566)},line width=0.8pt] (0,0) -- (-62.40769327233804:0.6648874793921746) arc (-62.40769327233804:18.434948822921996:0.6648874793921746) -- cycle;
+			\draw [shift={(8.695414520665253,-1.4348618264449158)},line width=0.8pt] (0,0) -- (-61.67721774649106:0.6648874793921746) arc (-61.67721774649106:18.434948822922006:0.6648874793921746) -- cycle;
+			\draw [shift={(7.781658082661012,0.26055269422033744)},line width=0.8pt] (0,0) -- (118.32278225350879:0.6648874793921746) arc (118.32278225350879:198.43494882292202:0.6648874793921746) -- cycle;
+			\draw [line width=0.8pt] (1,5)-- (4,6) node[pos=0.9, rotate=20] {$\parallel$};
+			\draw [line width=0.8pt] (1,3)-- (4,4) node[pos=0.9, rotate=20] {$\parallel$};
+			\draw [line width=0.8pt] (1,0)-- (4,1) node[pos=0.9, rotate=20] {$\parallel$};
+			\draw [line width=0.8pt] (1,-2)-- (4,-1) node[pos=0.9, rotate=20] {$\parallel$};
+			\draw [line width=0.8pt] (7,3)-- (10,4) node[pos=0.9, rotate=20] {$\parallel$};
+			\draw [line width=0.8pt] (7,5)-- (10,6) node[pos=0.9, rotate=20] {$\parallel$};
+			\draw [line width=0.8pt] (7,0)-- (10,1) node[pos=0.9, rotate=20] {$\parallel$};
+			\draw [line width=0.8pt] (7,-2)-- (10,-1) node[pos=0.9, rotate=20] {$\parallel$};
+			\draw [line width=0.8pt] (1.375368326976255,5.990009629968972)-- (3,3) ;
+			\draw [line width=0.8pt] (1.415071852832772,0.9873653720478726)-- (3,-2);
+			\draw [line width=0.8pt] (7.423538765785643,6.016478647206649)-- (9,3);
+			\draw [line width=0.8pt] (7.397069748547964,0.9741308634290337)-- (9,-2);
+			\draw (1.0340117080682416,6.8) node[anchor=north west] {F-Winkel, Stufenwinkel};
+			\draw (7.623785392710684,6.8) node[anchor=north west] {E-Winkel};
+			\draw (1.506820582302677,1.7) node[anchor=north west] {Z-Winkel};
+			\draw (7.5351337287917275,1.7) node[anchor=north west] {Wechselwinkel};
+						
+			\begin{scriptsize}
+				\draw[color=black] (3.1,3.4) node {$\beta$};
+				\draw[color=black] (2.2,5.1) node {$\alpha$};
+				\draw[color=black] (1.7,-0.05) node {$\alpha$};
+				\draw[color=black] (2.85,-1.1) node {$\beta$};
+				\draw[color=black] (8.8,3.9) node {$\beta$};
+				\draw[color=black] (8.2,5.15) node {$\alpha$};
+				\draw[color=black] (9.1,-1.6) node {$\beta$};
+				\draw[color=black] (7.4,0.4) node {$\alpha$};
+			\end{scriptsize}
+		\end{tikzpicture}
+		
+
+		
+	\end{minipage}
+	
+}
+
+
+\newpage
+\minisec{Bemerkung}
+Gerne würde man Aussagen machen wie ``Stufenwinkel sind gleich gross'' und diese Behauptungen dann beweisen. Es zeigt sich, dass folgende Aussagen alle äquivalent (gleichwertig) sind, somit würde der Beweis einer der Aussagen alle anderen auch beweisen:
+\begin{itemize}
+	\item Z-Winkel sind gleich gross.
+	\item F-Winkel sind gleich gross.
+	\item Wechselwinkel sind gleich gross.
+	\item E-Winkel ergeben zusammen $180\degre$.
+	\item In jedem Viereck, dass drei rechte Winkel besitzt, ist der vierte Winkel ebenfalls ein rechter.
+	\item Die Winkelsumme im Dreieck ist gleich $180\degre$.
+	\item Zu jeder Geraden $g$ und zu jedem Punkt $P$, der nicht auf $g$ liegt, gibt es höchstens eine Parallele zu $g$, die durch $P$ verläuft. 
+\end{itemize}
+
+Es dauerte einige Zeit, bis Carl Friedrich Gau\ss\, (1777-1855) erkannte, dass keine der obigen Aussagen bewiesen werden kann, respektive nicht zwingend stimmen muss. Entweder man setzt diese ``einleuchtenden Sachverhalte'' voraus oder man verzichtet darauf. Da sich die Aussagen nicht beweisen lassen, werden sie \textbf{Axiome} genannt. Axiome sind Postulate (Fundamentalsätze) und werden nicht bewiesen, sondern bilden die Grundlage des gesamten logischen Geflechts, das man aus Sätzen und Definitionen knüpft. Auch wenn die obigen Aussagen anderen Wortlaut haben, nennt man sie alle Varianten vom \textbf{Parallelenaxiom}. 
+
+\newpage
+\begin{A} {}\end{A}
+Ein Winkel $\alpha$ ist\newline
+
+a) doppelt\qquad b) dreimal\qquad c) halb\qquad d) 17-mal\newline
+
+so gross wie sein Nebenwinkel $\alpha^\ast$. Bestimmen Sie $\alpha$ und $\alpha^\ast$.
+\vspace*{0.3cm}\hrule
+
+\begin{A} {}\end{A}
+Ein Winkel $\alpha$ ist um\newline
+
+a)$10\degre$ grösser\qquad b) $10\degre$ kleiner\qquad c) $90\degre$ grösser\newline
+
+als sein Nebenwinkel $\alpha^\ast$. Bestimmen Sie $\alpha$ und $\alpha^\ast$.
+\vspace*{0.3cm}\hrule
+
+\begin{A} {}\end{A}
+Eine Figur heisst $\textbf{konvex}$, wenn sie mit je zwei Punkten $A$ und $B$ auch die Verbindungsstrecke $[AB]$ enthält.
+
+\begin{minipage}{17cm}
+	\centering
+	\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=0.8cm,y=0.8cm]
+		\clip(0.1755365636084822,-0.8) rectangle (18,5);
+		\fill[line width=2pt,fill=black,fill opacity=0.04] (3,4) -- (1,3) -- (2,1) -- (5,0) -- (7,2) -- (6,4) -- cycle;
+		\fill[line width=2pt,fill=black,fill opacity=0.04] (11.933500841003042,4.362499799761181) -- (9.653500841003043,3.0824997997611803) -- (9.853500841003042,1.1424997997611803) -- (12.593500841003042,0.30249979976118024) -- (13.393500841003043,2.2824997997611804) -- (15.513500841003047,0.5224997997611802) -- (15.873500841003054,3.38249979976118) -- cycle;
+		\draw [line width=2pt] (3,4)-- (1,3);
+		\draw [line width=2pt] (1,3)-- (2,1);
+		\draw [line width=2pt] (2,1)-- (5,0);
+		\draw [line width=2pt] (5,0)-- (7,2);
+		\draw [line width=2pt] (7,2)-- (6,4);
+		\draw [line width=2pt] (6,4)-- (3,4);
+		\draw [line width=0.8pt] (2.32,2.42)-- (5.54,3.06);
+		\draw (3.3765287943422764,4.8) node[anchor=north west] {konvexe Figur};
+		\draw [line width=2pt] (11.933500841003042,4.362499799761181)-- (9.653500841003043,3.0824997997611803);
+		\draw [line width=2pt] (9.653500841003043,3.0824997997611803)-- (9.853500841003042,1.1424997997611803);
+		\draw [line width=2pt] (9.853500841003042,1.1424997997611803)-- (12.593500841003042,0.30249979976118024);
+		\draw [line width=2pt] (12.593500841003042,0.30249979976118024)-- (13.393500841003043,2.2824997997611804);
+		\draw [line width=2pt] (13.393500841003043,2.2824997997611804)-- (15.513500841003047,0.5224997997611802);
+		\draw [line width=2pt] (15.513500841003047,0.5224997997611802)-- (15.873500841003054,3.38249979976118);
+		\draw [line width=2pt] (15.873500841003054,3.38249979976118)-- (11.933500841003042,4.362499799761181);
+		\draw [line width=0.8pt,dash pattern=on 1pt off 1pt] (11.94,1.3)-- (14.72,1.94);
+		\draw (13.144505086066019,4.8) node[anchor=north west] {nicht-konvexe Figur};
+		\begin{scriptsize}
+			\draw [fill=black] (2.32,2.42) circle (1pt);
+			\draw[color=black] (2.287531437494697,2.7837480977312072) node {$A$};
+			\draw [fill=black] (5.54,3.06) circle (1pt);
+			\draw[color=black] (5.521523588132963,3.4767464157251196) node {$B$};
+			\draw [fill=black] (11.94,1.3) circle (1pt);
+			\draw[color=black] (12.204007368788565,1.7277506607881024) node {$A$};
+			\draw [fill=black] (14.72,1.94) circle (1pt);
+			\draw[color=black] (14.976000640764221,2.3547491389730713) node {$B$};
+		\end{scriptsize}
+	\end{tikzpicture}
+\end{minipage}
+
+Zeichnen Sie ein konvexes Viereck $ABCD$ mit den Winkeln $\alpha$, $\beta$, $\gamma$ und $\delta$. Verlängern Sie jede Seite über die Ecken hinaus und bestimmen Sie die Summe der Nebenwinkel.
+\vspace*{0.3cm}\hrule
+
+\begin{A}  {}\end{A}
+\begin{minipage}{8cm}
+	Berechnen Sie alle fehlenden Winkel, falls
+	\begin{enumerate}[a)]
+		\item $\alpha = 27\degre$, $\varepsilon = 130\degre$
+		\item $\alpha = 14.2\degre$, $\beta = 93.8\degre$
+		\item $\alpha + \beta = 170\degre$, $\gamma + \delta = 40\degre$
+		\item $\alpha + \delta = 58\degre$, $\gamma + \zeta = 40\degre$
+	\end{enumerate}
+\end{minipage}
+\begin{minipage}{8cm}
+	\centering
+	\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm]
+		\clip(0,0) rectangle (7,5.5);
+		\draw [shift={(3,2.2)},line width=0.5pt] (0,0) -- (30.96375653207352:0.7959803446396235) arc (30.96375653207352:90:0.7959803446396235) -- cycle;
+		\draw [shift={(3,2.2)},line width=0.5pt] (0,0) -- (90:0.8528360835424538) arc (90:158.19859051364818:0.8528360835424538) -- cycle;
+		\draw [shift={(3,2.2)},line width=0.5pt] (0,0) -- (158.19859051364818:0.7391246057367933) arc (158.19859051364818:210.96375653207352:0.7391246057367933) -- cycle;
+		\draw [shift={(3,2.2)},line width=0.5pt] (0,0) -- (-149.03624346792648:0.7391246057367933) arc (-149.03624346792648:-90:0.7391246057367933) -- cycle;
+		\draw [shift={(3,2.2)},line width=0.5pt] (0,0) -- (-90:0.6254131279311328) arc (-90:-21.80140948635181:0.6254131279311328) -- cycle;
+		\draw [shift={(3,2.2)},line width=0.5pt] (0,0) -- (-21.801409486351815:0.7391246057367933) arc (-21.801409486351815:30.963756532073518:0.7391246057367933) -- cycle;
+		\draw [line width=0.8pt] (1,1)-- (6,4);
+		\draw [line width=0.8pt] (1,3)-- (6,1);
+		\draw [line width=0.8pt] (3,1)-- (3,5);
+		\begin{scriptsize}
+			\draw[color=black] (3.2680652897666504,2.6782143933610736) node {$\alpha$};
+			\draw[color=black] (2.7108790485189138,2.6895855411416396) node {$\beta$};
+			\draw[color=black] (2.5,2.2) node {$\gamma$};
+			\draw[color=black] (2.75,1.7) node {$\delta$};
+			\draw[color=black] (3.25,1.9) node {$\varepsilon$};
+			\draw[color=black] (3.45,2.2) node {$\zeta$};
+		\end{scriptsize}
+	\end{tikzpicture}
+\end{minipage}
+
+\newpage
+\begin{A}  {}\end{A}
+Bestimmen Sie die Winkel $\omega$ und $\theta$. Die mit $w$ bezeichneten Geraden sind Winkelhalbierende.
+
+\begin{minipage}{17cm}
+	\centering
+	\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm]
+		\clip(0.7770942990331842,-1) rectangle (15.,6);
+		%\fill[line width=2pt] (1,1) -- (5,1) -- (4,5) -- cycle;
+		%\fill[line width=2pt] (8,1) -- (15,1) -- (13.232146402220199,4.0413268225029055) -- cycle;
+		\draw [shift={(2.44,2.92)},line width=0.8pt] (0,0) -- (-126.86989764584402:0.41085238681997927) arc (-126.86989764584402:-36.86989764584401:0.41085238681997927) -- cycle;
+		\draw [shift={(13.2321464022202,1)},line width=0.8pt] (0,0) -- (90:0.41085238681997927) arc (90:180:0.41085238681997927) -- cycle;
+		\draw [shift={(3.43001865665148,2.1774860075113907)},line width=0.8pt] (0,0) -- (-36.869897645844034:0.6162785802299688) arc (-36.869897645844034:78.58317291104123:0.6162785802299688) -- cycle;
+		\draw [shift={(13.232082874157188,2.0172451220221577)},line width=0.8pt] (0,0) -- (89.99820170801945:0.7532293758366286) arc (89.99820170801945:150.08422783443396:0.7532293758366286) -- cycle;
+		\draw [shift={(8,1)},line width=0.8pt] (0,0) -- (0:0.8901801714432883) arc (0:30.168455668867942:0.8901801714432883) -- cycle;
+		\draw [shift={(1,1)},line width=0.8pt] (0,0) -- (0:0.7532293758366286) arc (0:53.13010235415598:0.7532293758366286) -- cycle;
+		\draw [shift={(5,1)},line width=0.8pt] (0,0) -- (104.03624346792648:0.7532293758366286) arc (104.03624346792648:180:0.7532293758366286) -- cycle;
+		\draw [shift={(13.232146402220199,4.0413268225029055)},line width=0.8pt] (0,0) -- (-149.83154433113208:0.41085238681997927) arc (-149.83154433113208:-59.83154433113206:0.41085238681997927) -- cycle;
+		\draw [line width=0.8pt] (1,1)-- (5,1);
+		\draw [line width=0.8pt] (5,1)-- (4,5);
+		\draw [line width=0.8pt] (4,5)-- (1,1);
+		\draw [line width=0.8pt] (8,1)-- (15,1);
+		\draw [line width=0.8pt] (15,1)-- (13.232146402220199,4.0413268225029055);
+		\draw [line width=0.8pt] (13.232146402220199,4.0413268225029055)-- (8,1);
+		\fill[line width=0.8pt] (2.4741784127984805,2.680751110410635) circle (0.013695079560665974);
+		\fill[line width=0.8pt] (13.061254338227798,1.1708920639924034) circle (0.013695079560665974);
+		\fill[line width=0.8pt] (13.170282181744845,3.807701024920224) circle (0.013695079560665974);
+		\draw [line width=0.4pt] (5,1)-- (2.44,2.92);
+		\draw [line width=0.4pt] (3.0302645336781335,0.19792716964015789)-- (4,5);
+		\draw [line width=0.4pt] (13.2321464022202,1)-- (13.232146402220199,4.0413268225029055);
+		\draw [line width=0.4pt] (10.712111236552072,3.4672162878175783)-- (15,1);
+		\begin{scriptsize}
+			\draw[color=black] (3.8,2.279317816293397) node {$\omega$};
+			\draw[color=black] (13,2.388878452778725) node {$\theta$};
+			\draw[color=black] (8.65,1.15) node {$22\degre$};
+			\draw[color=black] (1.4481531975058168,1.2) node {$59\degre$};
+			\draw[color=black] (4.52954609865566,1.2) node {$83\degre$};
+			\draw[color=black] (3.65,3.9090322840126444) node {$w$};
+			\draw[color=black] (11.856413663611958,2.635389884870712) node {$w$};
+		\end{scriptsize}
+	\end{tikzpicture}	
+\end{minipage}
+
+\hrule
+
+
+
+\vfill
+\hrule
+\minisec{Lösungen}
+\begin{scriptsize}
+	\begin{enumerate}[1)]
+		\item a) $\alpha = 120\degre, \alpha^\ast = 60\degre$;\quad b) $\alpha = 135\degre, \alpha^\ast = 45\degre$;\quad c) $\alpha = 60\degre, \alpha^\ast = 120\degre$;\quad d) $\alpha = 170\degre, \alpha^\ast = 10\degre$
+		\item a) $\alpha = 95\degre, \alpha^\ast = 85\degre$;\quad b) $\alpha = 85\degre, \alpha^\ast = 95\degre$;\quad c) $\alpha = 135\degre, \alpha^\ast = 45\degre$
+		\item $2\cdot\alpha^\ast + 2\cdot\beta^\ast + 2\cdot\gamma^\ast + 2\cdot\delta^\ast = 720\degre $
+		\item a) $\beta = 130\degre , \gamma = 23\degre, \delta = 27\degre , \zeta = 23\degre $;\quad  b) $\gamma = 72\degre , \delta = 14.2\degre, \varepsilon = 93.8\degre , \zeta = 72\degre $;\quad c) $\gamma = 10\degre , \delta = 30\degre, \alpha = 30\degre , \beta = 140\degre, \varepsilon = 140\degre $;\quad \newline d) $\alpha = \delta = 29\degre , \gamma = \zeta = 20\degre, \beta = \varepsilon = 122\degre$
+		\item $\omega = 109\degre$; \quad $\theta = 56\degre$
+	\end{enumerate}
+\end{scriptsize}
+
+
+\newpage
+\section{Kongruenzsätze}
+
+\begin{minipage}{17cm}
+	\centering
+	\definecolor{wwwwww}{rgb}{0.4,0.4,0.4}
+	\definecolor{fuqqzz}{rgb}{0.9568627450980393,0,0.6}
+	\definecolor{zzttff}{rgb}{0.6,0.2,1}
+	\definecolor{qqqqff}{rgb}{0,0,1}
+	\definecolor{qqwuqq}{rgb}{0,0.39215686274509803,0}
+	\definecolor{zzttqq}{rgb}{0.6,0.2,0}
+	\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm]
+		\clip(0.47401455563407957,0.5589281921915992) rectangle (10.624718931856233,5.7);
+		\fill[line width=2pt,color=zzttqq,fill=zzttqq,fill opacity=0.10000000149011612] (1,1) -- (1,4) -- (3,5) -- (4,3) -- (3,2) -- (4,1) -- cycle;
+		\fill[line width=2pt,color=zzttqq,fill=zzttqq,fill opacity=0.10000000149011612] (10,3) -- (7.5195139615296895,1.3126384462854839) -- (5.567777579563242,2.4038419540275187) -- (6.658981087305277,4.355578335993966) -- (8.048263618033552,4.091203507742035) -- (8.312638446285483,5.4804860384703105) -- cycle;
+		\draw [line width=2pt,color=qqwuqq] (1,1)-- (1,4);
+		\draw [line width=2pt,color=qqqqff] (1,4)-- (3,5);
+		\draw [line width=2pt,color=zzttff] (3,5)-- (4,3);
+		\draw [line width=2pt,color=fuqqzz] (4,3)-- (3,2);
+		\draw [line width=2pt] (3,2)-- (4,1);
+		\draw [line width=2pt,color=wwwwww] (4,1)-- (1,1);
+		\draw [line width=2pt,color=qqwuqq] (10,3)-- (7.5195139615296895,1.3126384462854839);
+		\draw [line width=2pt,color=qqqqff] (7.5195139615296895,1.3126384462854839)-- (5.567777579563242,2.4038419540275187);
+		\draw [line width=2pt,color=zzttff] (5.567777579563242,2.4038419540275187)-- (6.658981087305277,4.355578335993966);
+		\draw [line width=2pt,color=fuqqzz] (6.658981087305277,4.355578335993966)-- (8.048263618033552,4.091203507742035);
+		\draw [line width=2pt] (8.048263618033552,4.091203507742035)-- (8.312638446285483,5.4804860384703105);
+		\draw [line width=2pt,color=wwwwww] (8.312638446285483,5.4804860384703105)-- (10,3);
+	\end{tikzpicture}
+\end{minipage}
+
+
+\highlight{\minisec{Definition}
+	Zwei Figuren $F_1$ und $F_2$ heissen \textbf{kongruent} (deckungsgleich), wenn sie durch Translation (Verschiebung), Rotation (Drehung) oder Reflexion (Spiegelung) ineinander übergeführt werden können.\newline
+	Notation $F_1 \cong F_2$
+}
+
+\minisec{Bemerkung}
+Kongruente Figuren haben gleiche Längen, Winkel, Flächeninhalte (evtl. Volumen); sie haben die gleiche Form und Grösse.
+
+\minisec{Übung}
+Zerlegen Sie jede Figur in vier kongruente Teilfiguren. Die Zerlegungen müssen nicht zwingend entlang der Häuschenkanten verlaufen.\\
+
+\begin{minipage}{17cm}
+	\centering
+	\definecolor{cqcqcq}{rgb}{0.7529411764705882,0.7529411764705882,0.7529411764705882}
+	\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=0.7cm,y=0.7cm]
+		\draw [color=cqcqcq,, xstep=.7cm,ystep=0.7cm] (-3,0) grid (19.5,16.5);
+		\clip(-3.7903894447698896,-0.033678927147260444) rectangle (19.963771339010624,16.630361622691044);
+		\fill[line width=2pt,fill=black,fill opacity=0.07] (1,1) -- (7,1) -- (7,5) -- (5,5) -- (5,3) -- (3,3) -- (3,7) -- (1,7) -- cycle;
+		\fill[line width=2pt,fill=black,fill opacity=0.07] (10,1) -- (16,1) -- (16,3) -- (14,3) -- (14,5) -- (12,5) -- (12,7) -- (10,7) -- cycle;
+		\fill[line width=2pt,fill=black,fill opacity=0.07] (1,9) -- (5,9) -- (5,11) -- (3,11) -- (3,15) -- (1,15) -- cycle;
+		\fill[line width=2pt,fill=black,fill opacity=0.07] (6,15) -- (12,15) -- (12,13) -- (10,13) -- (10,9) -- (8,9) -- (8,13) -- (6,13) -- cycle;
+		\fill[line width=2pt,fill=black,fill opacity=0.07] (13,13) -- (13,9) -- (17,9) -- (17,15) -- (15,15) -- (15,13) -- cycle;
+		\draw [line width=2pt] (1,1)-- (7,1);
+		\draw [line width=2pt] (7,1)-- (7,5);
+		\draw [line width=2pt] (7,5)-- (5,5);
+		\draw [line width=2pt] (5,5)-- (5,3);
+		\draw [line width=2pt] (5,3)-- (3,3);
+		\draw [line width=2pt] (3,3)-- (3,7);
+		\draw [line width=2pt] (3,7)-- (1,7);
+		\draw [line width=2pt] (1,7)-- (1,1);
+		\draw [line width=2pt] (10,1)-- (16,1);
+		\draw [line width=2pt] (16,1)-- (16,3);
+		\draw [line width=2pt] (16,3)-- (14,3);
+		\draw [line width=2pt] (14,3)-- (14,5);
+		\draw [line width=2pt] (14,5)-- (12,5);
+		\draw [line width=2pt] (12,5)-- (12,7);
+		\draw [line width=2pt] (12,7)-- (10,7);
+		\draw [line width=2pt] (10,7)-- (10,1);
+		\draw [line width=2pt] (1,9)-- (5,9);
+		\draw [line width=2pt] (5,9)-- (5,11);
+		\draw [line width=2pt] (5,11)-- (3,11);
+		\draw [line width=2pt] (3,11)-- (3,15);
+		\draw [line width=2pt] (3,15)-- (1,15);
+		\draw [line width=2pt] (1,15)-- (1,9);
+		\draw [line width=2pt] (6,15)-- (12,15);
+		\draw [line width=2pt] (12,15)-- (12,13);
+		\draw [line width=2pt] (12,13)-- (10,13);
+		\draw [line width=2pt] (10,13)-- (10,9);
+		\draw [line width=2pt] (10,9)-- (8,9);
+		\draw [line width=2pt] (8,9)-- (8,13);
+		\draw [line width=2pt] (8,13)-- (6,13);
+		\draw [line width=2pt] (6,13)-- (6,15);
+		\draw [line width=2pt] (13,13)-- (13,9);
+		\draw [line width=2pt] (13,9)-- (17,9);
+		\draw [line width=2pt] (17,9)-- (17,15);
+		\draw [line width=2pt] (17,15)-- (15,15);
+		\draw [line width=2pt] (15,15)-- (15,13);
+		\draw [line width=2pt] (15,13)-- (13,13);
+	\end{tikzpicture}
+\end{minipage}
+
+
+
+\newpage
+\minisec{Übung}
+\begin{enumerate}[a)]
+	\item Konstruieren Sie das Dreieck $\Delta ABC$ mit $c=3, a=4$ und $\beta=50\degre$.
+	\item Konstruieren Sie alle möglichen Dreiecke mit den Angaben: Seite $3$, Winkel $30\degre$, Winkel $100\degre$.
+	\item Konstruieren Sie alle möglichen Dreiecke mit den Angaben: Seite $2$, Seite $3.5$, Winkel $25\degre$.
+\end{enumerate}
+
+\highlight{\minisec{Kongruenzsätze}
+	Zwei Dreiecke sind kongruent, wenn sie\\
+	\begin{itemize}
+		\item in drei Seiten übereinstimmen.\\[5mm]
+		\item in einer Seite und den beiden anliegenden Winkeln übereinstimmen.\\[5mm]
+		\item in zwei Seiten und dem eingeschlossenen Winkel übereinstimmen.\\[5mm]
+		\item in zwei Seiten und dem der grösseren Seite gegenüberliegenden Winkel übereinstimmen.\\[5mm]
+	\end{itemize}
+}
+
+\minisec{Beispiel}
+Beweisen Sie, dass jede zur Halbierenden eines Winkels senkrechte Gerade auf den Schenkeln gleich lange Strecken abschneidet
+
+
+\newpage
+\minisec{Beispiel}
+Durch die Ecke $A$ des beliebigen Dreiecks $\Delta ABC$ wird die Schwerlinie gezeichnet. Auf die werden die Lote von $B$ und $C$ aus gefällt. Zeigen Sie, dass diese Lote gleich lang sind. 
+\vspace{12cm}
+
+\minisec{Beispiel}
+In einem Parallelogramm sind gegenüberliegende Seiten gleich lang. 
+
+\newpage
+\highlight{\minisec{Satz über Mittelsenkrechten}
+	\begin{align*}
+		P\in m_{AB} \quad \Leftrightarrow\quad \overline{AP} = \overline{BP}
+	\end{align*}
+}
+
+\newpage
+\highlight{\minisec{Basiswinkelsatz}
+Ein Dreieck hat genau dann zwei gleich lange Seiten, wenn es zwei gleiche Winkel hat.
+}
+
+\minisec{Bemerkung} In der Mathematik ist eine \textbf{Äquivalenzaussage} (auch ``genau dann, wenn-Aussage'') eine Aussage, die zwei Bedingungen miteinander verknüpft und besagt, dass beide entweder wahr oder falsch sind.
+Wir haben bereits beim Satz über Mittelsenkrechten gesehen, wie der Aufbau ist:
+\begin{center}
+	$A$ genau dann, wenn $B$\hspace{15mm} $A \Leftrightarrow B$
+\end{center}
+Eine ``genau dann, wenn-Aussage'' enthält also zwei Aussagen und bedeutet:
+\begin{align*}
+	\text{Wenn $A$, dann $B$} \hspace{15mm} A\Rightarrow B\\
+	\text{Wenn $B$, dann $A$} \hspace{15mm} B\Rightarrow A
+\end{align*}
+Beim Basiswinkelsatz sind die beiden Aussagen (bisher noch Behauptungen):
+\begin{align*}
+	\text{Ein Dreieck ist gleichschenklig} \Rightarrow \text{Das Dreieck hat zwei gleiche Winkel}\\
+	\text{Ein Dreieck hat zwei gleiche Winkel} \Rightarrow \text{Das Dreieck ist gleichschenklig}
+\end{align*}
+Damit es nicht bei Behauptungen bleibt, beweisen wir nun beide Richtungen (Implikationen).
+
+\newpage
+%\minisec{Beispiele}
+%\begin{minipage}{8.25cm}
+%	Die Konstruktion eines Dreiecks aus den drei Seitenlängen 6\,cm, 7\,cm und 11\,cm ist eindeutig. Das Lösungsdreieck ist bis auf Kongruenz eindeutig bestimmt.
+%\end{minipage}\hspace{0.5cm}
+%\begin{minipage}{8.25cm}
+%	Vergleich von zwei Dreiecken: $\Delta ABC$ und $\Delta A'B'C'$ haben Seitenlängen von 6\,cm, 7\,cm und 11\,cm. Daraus folgt, dass die beiden Dreiecke ganz sicher kongruent sind.
+%\end{minipage}
+%\vspace{1cm}
+%
+%\begin{minipage}{8.25cm}
+%	Die Konstruktion eines Dreiecks $ABC$ aus $a=2\,\text{cm}, \alpha=30\degre, c=3\,\text{cm}$ ist nicht eindeutig. Es gibt zwei verschiedene (jeweils bis auf Kongruenz eindeutige) Lösungsdreiecke.
+%	
+%	\centering
+%	\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]
+%		\clip(-0.3,-0.3) rectangle (3.8,2.5);
+%		\draw [shift={(3.,0.)}] plot[domain=1.2396493369498864:2.9514626055161717,variable=\t]({1.*2.*cos(\t r)+0.*2.*sin(\t r)},{0.*2.*cos(\t r)+1.*2.*sin(\t r)});
+%		\begin{scriptsize}
+%			\draw (0.,0.)-- (3.,0.) node[midway, below] {$c=3$\,cm};
+%			\draw (3.,0.)-- (1.1043560762610398,0.6376002779105101) node[midway, above, sloped] {$a_2=2$\,cm};
+%			\draw (1.1043560762610398,0.6376002779105101)-- (0.,0.);
+%			\draw (3.,0.)-- (3.3956439237389606,1.9604759334428055) node[midway, above, sloped] {$a_1=2$\,cm};
+%			\draw (3.3956439237389606,1.9604759334428055)-- (0.,0.);
+%			\draw [fill=black] (0.,0.) circle (1.5pt) node[anchor=east] {$A$};
+%			\draw [fill=black] (3.,0.) circle (1.5pt) node[anchor=west] {$B$};
+%			\draw[color=black] (0.35,0.15) node[anchor=west] {$\alpha = 30\textrm{\degre}$};
+%			\draw [fill=black] (1.1043560762610398,0.6376002779105101) circle (1.5pt) node[anchor=south east] {$C_2$};
+%			\draw [fill=black] (3.3956439237389606,1.9604759334428055) circle (1.5pt) node[anchor=south] {$C_1$};
+%			\draw [shift={(0.,0.)}] (0,0) -- (0.:0.4) arc (0.:30.:0.4) -- cycle;
+%		\end{scriptsize}
+%	\end{tikzpicture}
+%\end{minipage}\hspace{0.5cm}
+%\begin{minipage}{8.25cm}
+%	In den zwei Dreiecken $ABC$ und $A'B'C'$ stimmen folgende Grössen überein: $a=a'=2\,\text{cm}, \alpha=\alpha'=30\degre, c=c'=3\,\text{cm}$. Trotzdem ist es nicht sicher, dass die beiden Dreiecke kongruent sind.
+%	
+%	\begin{minipage}{4cm}
+%		\centering
+%		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]
+%			\clip(-0.3,-0.4) rectangle (3.8,2.5);
+%			\begin{scriptsize}
+%				\draw (0.,0.)-- (3.,0.) node[midway, below] {$c=3$\,cm};
+%				\draw (3.,0.)-- (1.1043560762610398,0.6376002779105101) node[midway, above, sloped] {$a=2$\,cm};
+%				\draw (1.1043560762610398,0.6376002779105101)-- (0.,0.);
+%				\draw [fill=black] (0.,0.) circle (1.5pt) node[anchor=east] {$A$};
+%				\draw [fill=black] (3.,0.) circle (1.5pt) node[anchor=west] {$B$};
+%				\draw[color=black] (0.35,0.15) node[anchor=west] {$\alpha = 30\textrm{\degre}$};
+%				\draw [fill=black] (1.1043560762610398,0.6376002779105101) circle (1.5pt) node[anchor=south east] {$C$};
+%				\draw [shift={(0.,0.)}] (0,0) -- (0.:0.4) arc (0.:30.:0.4) -- cycle;
+%			\end{scriptsize}
+%		\end{tikzpicture}
+%	\end{minipage}
+%	\begin{minipage}{2.5cm}
+%		\centering
+%		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]
+%			\clip(-0.4,-0.4) rectangle (3.8,2.5);
+%			%\draw [shift={(3.,0.)}] plot[domain=1.2396493369498864:2.9514626055161717,variable=\t]({1.*2.*cos(\t r)+0.*2.*sin(\t r)},{0.*2.*cos(\t r)+1.*2.*sin(\t r)});
+%			\begin{scriptsize}
+%				\draw (0.,0.)-- (3.,0.) node[midway, below] {$c'=3$\,cm};
+%				\draw (3.,0.)-- (3.3956439237389606,1.9604759334428055) node[midway, above, sloped] {$a'=2$\,cm};
+%				\draw (3.3956439237389606,1.9604759334428055)-- (0.,0.);
+%				\draw [fill=black] (0.,0.) circle (1.5pt) node[anchor=east] {$A'$};
+%				\draw [fill=black] (3.,0.) circle (1.5pt) node[anchor=west] {$B'$};
+%				\draw [shift={(0.,0.)}] (0,0) -- (0.:0.4) arc (0.:30.:0.4) -- cycle;
+%				\draw[color=black] (0.35,0.15) node[anchor=west] {$\alpha' = 30\textrm{\degre}$};
+%				\draw [fill=black] (3.3956439237389606,1.9604759334428055) circle (1.5pt) node[anchor=south] {$C'$};
+%			\end{scriptsize}
+%		\end{tikzpicture}
+%	\end{minipage}
+%\end{minipage}
+%
+%\vspace*{0.8cm}\hrule
+%
+%\begin{A} {}\end{A}
+%Bestimmen Sie, wie viele bis auf Kongruenz eindeutige Dreiecke aus den gegebenen drei Grössen konstruiert werden können.
+%\begin{enumerate}[a)]
+%	\item Dreieck $ABC$ mit $a=7$\,cm, $c=6$\,cm und $\alpha=50\degre$
+%	\item Dreieck mit Seitenlängen $7$\,cm und Winkeln $50\degre$ und $100\degre$
+%	\item Dreieck mit Seitenlängen $7$\,cm und $6$\,cm und Winkel $50\degre$
+%\end{enumerate}
+%\vspace*{0.1cm}\hrule
+
+\begin{A}  {}\end{A}
+Beweisen Sie die folgenden Sätze.
+
+\begin{enumerate}[a)]
+	\item \begin{minipage}{9cm}
+		Im gleichschenkligen Dreieck $\Delta BAC$ sind die Lote auf die Schenkel gleich lang.
+	\end{minipage} 
+	\begin{minipage}{8.25cm}
+		\centering
+		\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm]
+			\clip(-0.4,1.434822175437978) rectangle (4.2280639492608385,4.553071538587861);
+			\draw [shift={(3.5294117647058822,2.1176470588235294)},line width=0.4pt] (0,0) -- (75.96375653207352:0.3380216111815593) arc (75.96375653207352:165.96375653207352:0.3380216111815593) -- cycle;
+			\draw [shift={(3.5294117647058822,3.8823529411764706)},line width=0.4pt] (0,0) -- (-165.96375653207352:0.3380216111815593) arc (-165.96375653207352:-75.9637565320735:0.3380216111815593) -- cycle;
+			\draw [line width=0.8pt] (0,3)-- (4,4);
+			\draw [line width=0.8pt] (0,3)-- (4,2);
+			\draw [line width=0.4pt] (4,2)-- (4,4);
+			\fill[line width=0.4pt] (3.4271113622378317,2.288147729603614) circle (0.02);
+			\fill[line width=0.4pt] (3.4271113622378317,3.711852270396386) circle (0.02);
+			\draw [line width=0.4pt,dash pattern=on 3pt off 2pt] (4,2)-- (3.5294117647058822,3.8823529411764706);
+			\draw [line width=0.4pt,dash pattern=on 3pt off 2pt] (3.5294117647058822,2.1176470588235294)-- (4,4);
+			\begin{scriptsize}
+				\draw [fill=black] (0,3) circle (1.5pt) node[anchor=east] {$A$};
+				\draw [fill=black] (4,2) circle (1.5pt) node[anchor=north] {$B$};
+				\draw [fill=black] (4,4) circle (1.5pt) node[anchor=south] {$C$};
+				\draw [fill=black] (3.5294117647058822,3.8823529411764706) circle (1.5pt) node[anchor=south east] {$Q$};
+				\draw [fill=black] (3.5294117647058822,2.1176470588235294) circle (1.5pt) node[anchor=north east] {$P$};
+			\end{scriptsize}
+		\end{tikzpicture}
+	\end{minipage}
+	
+	\item Verbinden Sie die Spitze $C$ eines gleichschenkligen Dreiecks $\Delta ABC$ mit einem Punkt $D$ der Grundseite $[AB]$. $D$ darf nicht der Mittelpunkt von $[AB]$ sein. Begründen Sie, weshalb die Dreiecke $\Delta ADC$ und $\Delta BDC$ nicht kongruent sind, obwohl sie in zwei Seiten und einem Winkel übereinstimmen. 
+	
+	\item Die Mittelparallele zweier paralleler Geraden $g$ und $h$ halbiert jede Strecke $[PQ]$ mit $P\in g$ und $Q\in h$.
+	
+	\item Die Mittellinie $M_aM_b$ im Dreieck $\Delta ABC$ ist parallel zu $AB$.
+	
+\end{enumerate}
+
+\vspace*{0.1cm}\hrule
+
+
+
+%\begin{A}  {}\end{A}
+%Von den beiden Dreiecken $\Delta ABC$ und $\Delta A'B'C'$ ist Folgendes bekannt:
+%\begin{enumerate}[a)]
+%	\item $\overline{BC}=\overline{A'B'};\quad \alpha=\alpha';\quad \gamma=\beta'$
+%	\item $\overline{AB}=\overline{A'B'};\quad \alpha=\alpha'=120\degre;\quad \overline{BC}=\overline{B'C'}$
+%	\item $\overline{AC}=\overline{A'C'};\quad \beta=\beta';\quad \overline{BC}=\overline{B'C'}$
+%	\item $b=a';\quad a=b';\quad c=c'$
+%	\item $b=a';\quad c=b';\quad \alpha=\gamma'$
+%	\item $a=a';\quad \gamma=\beta';\quad \alpha=\alpha'$
+%	\item $a=b';\quad b=c';\quad c=a'$
+%	\item $a=a';\quad b=c';\quad \alpha=\alpha';$\quad Aussenwinkel von $\alpha$: $\overline{\alpha}=50\degre$
+%	\item $a=a';\quad \gamma=\gamma';\quad \alpha=\beta'; \quad \beta=\alpha'$
+%	\item $\overline{AB}=\overline{A'B'};\quad \alpha=\alpha';\quad \overline{AC}=\overline{B'C'}$
+%\end{enumerate}
+%Entscheiden Sie, ob aufgrund der übereinstimmenden Grössen die Kongruenz der beiden Dreiecke sichergestellt ist oder nicht.\newline
+%Falls ja: Begründen Sie dies mit einem Kongruenzsatz.\newline
+%Falls nein: Skizzieren Sie ein Gegenbeispiel.
+
+\begin{A} {}\end{A}
+\begin{enumerate}[a)]
+	\item Beweisen Sie, dass jede zur Halbierenden eines Winkels senkrechte Gerade auf den Schenkeln gleich lange Strecken abschneidet.
+	\item In den zwei kongruenten Dreiecken $ABC$ und $A'B'C'$ werden die Höhen von $C$ bzw. $C'$ mit den Fusspunkten $H$ bzw. $H'$ gezeichnet. Zeigen Sie, dass $\overline{AH}=\overline{A'H'}$, $\overline{BH}=\overline{B'H'}$ und $\overline{CH}=\overline{C'H'}$. Unterscheiden Sie dabei zwischen einem spitzwinkligen Dreieck und einem stumpfwinkligen mit $\alpha>90\degre$.
+	\item Voraussetzung: $\Delta ABC\cong \Delta A'B'C'$. Die Winkelhalbierende $w_{\beta}$ trifft $b$ in $D$ (bzw. $w_{\beta'}$ trifft $b'$ in $D'$). Zeigen Sie, dass $\overline{AD}=\overline{A'D'}$, $\overline{BD}=\overline{B'D'}$ und $\overline{CD}=\overline{C'D'}$.
+	\item Zeigen Sie, dass in kongruenten Dreiecken entsprechende Schwerlinien gleich lang sind.
+	\item In einem beliebigen Dreieck $ABC$ wird $[AC]$ über $C$ hinaus um sich selbst verlängert. Der neue Endpunkt wird mit $D$ bezeichnet. Ebenso wird $[BC]$ über $C$ um sich selbst verlängert; neuer Endpunkt heisst $E$. Beweisen Sie, dass $\overline{ED}=\overline{AB}$ und $ED \parallel AB$.
+	\item Durch die Ecke $A$ des beliebigen $\Delta ABC$ wird die Schwerlinie gezeichnet. Auf die werden die Lote von $B$ und $C$ aus gefällt. Zeigen Sie, dass diese Lote gleich lang sind.
+\end{enumerate}
+
+\newpage
+\begin{A} {}\end{A}
+Beweisen Sie die folgenden Sätze.
+\begin{enumerate}[a)]
+	\item Sind in einem Dreieck zwei Schwerlinien gleich lang, so ist das Dreieck gleichschenklig. Verwenden Sie die Tatsache, dass die Gerade $M_aM_c$ durch die Seitenmittelpunkte von $a$ und $c$ parallel zu $AC$ ist.
+	\item Ist in einem Dreieck eine Winkelhalbierende zugleich Höhe, so ist das Dreieck gleichschenklig.
+	\item Geht die Mittelsenkrechte eines Dreiecks durch die gegenüberliegende Ecke, so ist das Dreieck gleichschenklig.
+	\item In einem gleichschenkligen Dreieck sind die Halbierenden der Basiswinkel gleich lang.
+	\item Sind in einem Dreieck zwei Höhen gleich lang, so ist das Dreieck gleichschenklig.
+	\item Sind die Lote, die man von der Mitte einer Dreiecksseite auf die beiden anderen Seiten fällen kann, gleich lang, so ist das Dreieck gleichschenklig.
+	\item Verlängert (oder verkürzt) man die Basis eines gleichschenkligen Dreiecks um gleiche Strecken und verbindet die neuen Endpunkte mit der Spitze des Dreiecks, so sind die Verbindungsstrecken gleich lang.
+	\item Wenn man auf den Schenkeln eines gleichschenkligen Dreiecks von der Basis aus gleiche Stücke abschneidet und mit den gegenüberliegenden Basisecken verbindet, so sind diese Strecken gleich lang und bilden mit der Basis gleiche Winkel.
+	%\item Im gleichschenkligen Dreieck $ABC$ mit Spitze $C$ wird der Schenkel $BC$ von $B$ aus um die Strecke $s$ ($s<a$) verkürzt $\rightarrow$ Endpunkt $D$. $CA$ wird über $A$ hinaus um die gleiche Strecke $S$ verlängert $\rightarrow$ Endpunkt $E$. Zeigen Sie, dass die Strecke $DE$ von der Basis $AB$ halbiert wird. (Tipp: Parallele zu $AC$ durch $D$)
+	%\item Auf den Seiten des gleichschenkligen Dreiecks $ABC$ wird die Seite $s$ dreimal abgetragen: 1. von $A$ aus Richtung $B$, 2. von $B$ aus Richtung $C$, 3. von $C$ aus Richtung $A$. Zeigen Sie, dass die Endpunkte $X, Y, Z$ ein gleichseitiges Dreieck bilden. 
+\end{enumerate}
+\vspace*{0.1cm}\hrule
+
+
+\begin{A} {}\end{A}
+\begin{enumerate}[a)]
+	\item In einem beliebigen $\Delta ABC$ werden von $C$ aus die Lote auf die Winkelhalbierenden der Innen- und Aussenwinkel $\beta, \beta', \alpha, \alpha'$ gefällt. Zeigen Sie, dass die vier Lotfusspunkte auf einer Parallelen zur Seite $c=[AB]$ liegen.
+	\item $M_a, M_b, M_c$ sind die Seitenmittelpunkte von $\Delta ABC$. Zeigen Sie, dass der Schwerpunkt des Dreiecks $ABC$ zugleich Schwerpunkt des Dreiecks $M_aM_bM_c$ ist.
+\end{enumerate}
+
+
+
+
+
+
+
+
+\newpage
+\section{Kreis}
+
+\highlight{\minisec{Definition}
+	Ein \textbf{Kreis} $k$ ist der geometrische Ort aller Punkte $P$, die von einem gegebenen Punkt $M$ (Mittelpunkt) den festen Abstand $r$ (Radius) haben.
+	\begin{align*}
+		k(M,r) = \{P\, | \, \overline{MP} = r\}
+	\end{align*}
+}
+
+\minisec{Übung}
+Gegeben ist ein Quadrat mit Seitenlänge 5. Gesucht ist der geometrische Ort der Punkte, die von jeder Ecke höchstens die Entfernung 5 haben.
+\vfill
+
+\minisec{Bemerkung}
+Mit ``Radius'' ist sowohl der Abstand (Zahl) von $M$ zu $P$ als auch die Strecke (Menge von Punkten) zwischen $M$ und $P$ gemeint. Eine ähnliche Doppeldeutigkeit haben die Begriffe ``Durchmesser'' und ``Sehne''.\\
+
+
+\highlight{\minisec{Definition}
+	Eine \textbf{Tangente} (lat. tangere , ``berühren'') ist eine Gerade, die einen gegebenen Kreis oder eine gegebene Kurve berührt. Eine Kreistangente teilt genau einen gemeinsamen Punkt mit dem Kreis und steht senkrecht auf den zu diesem Berührungspunkt gehörenden Radius.
+}
+
+Die Figur zeigt verschiedene Geraden und Strecken inklusive deren geometrischen Lagen bezüglich einem Kreis.\\
+
+\begin{minipage}{17cm}
+	\centering
+	\includegraphics[width=0.55\textwidth]{Bilder/Kreis_Geraden}
+\end{minipage}
+
+
+
+\newpage
+Zu einem Zentriwinkel gehört eine Sehne und umgekehrt. Ebenfalls gehen aus einem Zentriwinkel jeweils ein Segment und ein Sektor hervor. Eine Sehne erzeugt verschiedene Winkel, welche in der Figur dargestellt sind (die Gerade $t$ ist eine Tangente).\\
+
+\begin{minipage}{17cm}
+	\centering
+	\includegraphics[width=0.55\textwidth]{Bilder/Kreis_Teile}
+\end{minipage}
+\vspace{5mm}
+
+Wir erinnern uns an folgende Formeln für einen Kreis mit Radius $r$:
+\begin{align*}
+&	\text{Kreisumfang}\hspace{0.5cm} &&U=2\pi r && \text{Kreisfläche}\hspace{0.5cm} &&A=r^2\pi\\
+	& \text{Kreisbogenlänge}\hspace{0.5cm} &&b=2\pi r\cdot \frac{\alpha}{360\degre} && \text{Sektorfläche}\hspace{0.5cm} &&A=r^2\pi\cdot \frac{\alpha}{360\degre}	
+\end{align*}
+
+\vspace{3mm}\hrule\vspace{3mm}
+
+\begin{A} \end{A}
+Gegeben ist der Kreis $k$ und $B\in k$. Konstruieren (mit Zirkel und Lineal) Sie die Tangente an $k$ durch $B$.
+\vspace{3mm}\hrule\vspace{3mm}
+
+\begin{A} \end{A}
+Gegeben ist der Kreis $k(M,r)$ und $P\notin k$ und $\overline{MP}>r$. Konstruieren (mit Zirkel und Lineal) Sie die Tangente an $k$ durch $P$.
+
+\newpage
+\vfill
+\textbf{Lösungen}
+\begin{scriptsize}
+	\begin{enumerate}
+		\item \begin{minipage}{7cm}
+			\includegraphics[width=1\textwidth]{Bilder/Tangente_1}
+		\end{minipage}
+		\begin{minipage}{8cm}
+			Konstruktionsbericht:
+			\begin{itemize}
+				\item Gerade $MB$ und zwei Punkte auf $MB$ mit gleichem Abstand von $B$, d.h. $P$ und $Q$.
+				\item Tangente entspricht Mittelsenkrechten von $[PQ]$
+			\end{itemize}
+		\end{minipage}
+		\item \begin{minipage}{7cm}
+			\includegraphics[width=1\textwidth]{Bilder/Tangente_2}
+		\end{minipage}
+		\begin{minipage}{8cm}
+			Konstruktionsbericht:
+			\begin{itemize}
+				\item $R$ ist Schnittpunkt von $MP$ mit Mittelsenkrechten $ON$ von $[MP]$
+				\item $B_1$ und $B_2$ sind Schnittpunke von Kreis $k(R,\overline{MR})$ mit $k(M,r)$
+				\item Der Kreis $k(R,\overline{MR})$ kann als Thaleskreis interpretiert werden, wodurch $\measuredangle PB_1M = \measuredangle PB_2M=90\degre$.
+				\item Es gibt zwei Tangenten, nämlich $PB_1$ und $PB_2$
+			\end{itemize}
+		\end{minipage}
+	\end{enumerate}
+\end{scriptsize}
+
+
+\newpage
+\section{Winkel am Kreis}
+In diesem Abschnitt besprechen wir  Zusammenhänge zwischen verschiedenen Winkeln am Kreis.\\
+
+\minisec{Übung}
+Zeichnen Sie einen Kreis mit beliebigem Radius und darin eine beliebige Sehne. Messen Sie den zur Sehne gehörenden Zentriwinkel und 4 beliebige Peripheriewinkel. Stellen Sie eine Vermutung auf.
+\vspace{6cm}
+
+\begin{minipage}{10cm}
+	\highlight{\minisec{Hauptsatz zu Peripherie- und Zentriwinkel}
+		Für jede Sehne $[AB]$ im Kreis gilt: Wenn $P$ auf dem grösseren Kreisbogen liegt, dann ist der Peripheriewinkel $\varphi$ bei $P$ über der Sehne $[AB]$ genau halb so gross wie der Zentriwinkel $\zeta$, d.h. $2\varphi = \zeta$.
+	}
+\end{minipage}
+\begin{minipage}{6cm}
+		\centering
+	\includegraphics[width=1.2\textwidth]{Bilder/Peripheriewinkelsatz}
+\end{minipage}
+
+
+\newpage
+\subsection{Stumpfe Peripheriewinkel und Sehnentangentenwinkel }
+
+\begin{minipage}{9cm}
+	\minisec{Bemerkung}
+	Für stumpfe Peripheriewinkel $\varphi > 90\degre$ und zugehörige überstumpfe Zentriwinkel $\zeta$ gilt auch, dass $2\varphi = \zeta$. Daraus folgt direkt (schreiben Sie die einzeilige Argumentation auf!), dass sich die Peripheriewinkel auf veschiedenen Seiten einer Sehne zu $180\degre$ ergänzen. 
+\end{minipage}\hspace{8mm}
+\begin{minipage}{6cm}
+	\centering
+	\includegraphics[width=1.2\textwidth]{Bilder/Peripheriewinkelsatz_uberstumpf}
+\end{minipage}
+
+\vspace{1cm}
+
+\begin{minipage}{9cm}
+	\highlight{\minisec{Satz}
+		Der Sehnentangentenwinkel ist gleich gross wie der zur Sehne gehörende Peripheriewinkel.
+	}
+	
+\end{minipage}\hspace{5mm}
+\begin{minipage}{6cm}
+	\centering
+	\includegraphics[width=1.3\textwidth]{Bilder/Sehnentangentenwinkel}
+\end{minipage}
+
+\newpage
+\subsection{Tangenten- und Sehnenvierecke}
+\highlight{\minisec{Definition}
+	Ein Viereck mit einem Inkreis heisst \textbf{Tangentenviereck}.
+}
+
+\begin{minipage}{8cm}
+	Die Figur zeigt ein Tangentenviereck. 
+\end{minipage}
+\begin{minipage}{7cm}
+	\centering
+	\includegraphics[width=1.3\textwidth]{Bilder/Tangentenviereck}
+\end{minipage}
+
+\highlight{\minisec{Proposition}
+	In einem Tangentenviereck sind entsprechende Tangentenabschnitte gleich lang.
+}
+
+\vspace{2cm}
+
+\highlight{\minisec{Satz}
+	In einem Tangentenviereck $ABCD$ gilt: $a+c = b+d$
+}
+
+\vspace{6cm}
+
+\highlight{\minisec{Satz}
+	Gilt in einem konvexen Viereck $ABCD$, dass $a+c = b+d$, dann ist es ein Tangentenviereck.
+}
+
+\newpage
+\highlight{\minisec{Definition}
+	Ein Viereck mit einem Umkreis heisst \textbf{Sehnenviereck}.
+}
+
+\begin{minipage}{8cm}
+	Die Figur zeigt ein Sehnenviereck. 
+\end{minipage}
+\begin{minipage}{7cm}
+	\centering
+	\includegraphics[width=1.0\textwidth]{Bilder/Sehnenviereck}
+\end{minipage}
+
+\highlight{\minisec{Satz}
+	In jedem Sehnenviereck $ABCD$ gilt: $\alpha + \gamma = \beta + \delta = 180\degre$
+}
+
+\vspace{6cm}
+
+\highlight{\minisec{Satz}
+	Ergänzen sich in einem Viereck gegenüberliegende Winkel zu $180\degre$, dann ist es ein Sehnenviereck.
+}
+
+
+
+
+
+\newpage
+\begin{A} \end{A}
+Bestimmen Sie die fehlenden Winkel.
+\begin{minipage}{10cm}
+	\centering
+	\includegraphics[width=0.75\textwidth]{Bilder/Winkel_am_Kreis1}
+\end{minipage}
+\vspace{3mm}\hrule\vspace{3mm}
+
+\begin{A} \end{A}
+Bestimmen Sie den Winkel $\beta$.\
+\begin{minipage}{10cm}
+	\centering
+	\includegraphics[width=0.6\textwidth]{Bilder/Winkel_am_Kreis2}
+\end{minipage}
+
+\newpage
+\vfill
+\textbf{Lösungen}
+\begin{scriptsize}
+	\begin{enumerate}
+		\item $\alpha=30\degre$, \,\, $\tau =60\degre$, \,\, $\psi=120\degre$, \,\, $\eta=45\degre$
+		\item $\beta = 50\degre$
+	\end{enumerate}
+\end{scriptsize}
+
+	
+
+\end{document}
+
+
+
