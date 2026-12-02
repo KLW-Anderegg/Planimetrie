@@ -1,0 +1,549 @@
+\section{Kongruenzgeometrie}
+\subsection{Winkelmasse, Grundsätze und erste Folgerungen}
+
+\textbf{Einführungsfragen}
+\begin{enumerate}
+  \item Wie würden Sie jemandem, der keine Ahnung davon hat, erklären,
+        was er sich unter einem Winkel von \(30^\circ\) vorstellen muss?
+  \item Wie gross ist die Summe der Innenwinkel in einem Dreieck?
+        Können Sie einen Grund angeben, wieso das bei jedem Dreieck so ist?
+\end{enumerate}
+
+\begin{definition}{Winkel}{winkel}
+  Ein Winkel ist ein Teil der Ebene, der von zwei Strahlen mit demselben
+  Anfangspunkt begrenzt wird.
+\end{definition}
+
+Wir werden Winkel üblicherweise mit griechischen Kleinbuchstaben bezeichnen
+(\(\alpha\), \(\beta\), \(\gamma\), \(\delta\), \(\varepsilon\), \(\ldots\), \(\varphi\), \(\psi\), \(\ldots\)).
+
+\begin{definition}{Gleiches Winkelmass}{gleiches-winkelmass}
+  Wir sagen, dass zwei Winkel das gleiche Mass haben, wenn man sie durch
+  Drehungen und Verschiebungen so ineinander überführen kann, dass ihre
+  Schenkel aufeinander zu liegen kommen.
+\end{definition}
+
+Damit lassen sich bereits drei Grundsätze formulieren:
+
+\begin{satz}[sidebyside,righthand width=4.2cm]{Grundsatz 1 – Scheitelwinkel}{scheitelwinkel}
+  Scheitelwinkel sind gleich: \(\alpha=\beta\).
+  \tcblower
+  \begin{tikzpicture}
+    \filldraw[fill=green!15,draw=green!50!black]
+    (0,0) -- (-30:0.8) arc (-30:40:0.8) -- cycle;
+    \filldraw[fill=green!15,draw=green!50!black]
+    (0,0) -- (150:0.8) arc (150:220:0.8) -- cycle;
+    \draw (150:1.7) -- (-30:1.7) (220:1.5) -- (40:1.5);
+    \node at (5:0.53) {\(\alpha\)};
+    \node at (185:0.53) {\(\beta\)};
+  \end{tikzpicture}
+\end{satz}
+
+\textbf{Begründung:} Durch eine Drehung um \(180^\circ\) lassen sich die
+Schenkel des Winkels \(\alpha\) in jene vom Winkel \(\beta\) überführen.
+
+\begin{satz}[sidebyside,righthand width=4.2cm]{Grundsatz 2 – F-Winkel (oder Stufenwinkel)}{stufenwinkel}
+  Wird eine Gerade von zwei parallelen Geraden geschnitten, so haben die
+  sogenannten ``F-Winkel'' das gleiche Mass: \(\alpha=\beta\).
+  \tcblower
+  \begin{tikzpicture}[rotate=-22,xslant=0.12]
+    \coordinate (A) at (0,1.4);
+    \coordinate (B) at (0,0);
+    \foreach \punkt/\winkel in {A/\alpha,B/\beta} {
+        \begin{scope}[shift={(\punkt)}]
+          \filldraw[fill=green!15,draw=green!50!black]
+          (0,0) -- (0,-0.57) arc (-90:0:0.57) -- cycle;
+          \node at (-45:0.36) {\(\winkel\)};
+          \draw (-1.45,0) -- (1.45,0);
+        \end{scope}
+      }
+    \draw (0,-0.65) -- (0,1.8);
+  \end{tikzpicture}
+\end{satz}
+
+\textbf{Begründung:} Durch eine Verschiebung können die Schenkel des
+einen Winkels in jene des anderen überführt werden.
+
+\begin{satz}[sidebyside,righthand width=4.2cm]{Grundsatz 3 – Z-Winkel (oder Wechselwinkel)}{wechselwinkel}
+  Wird eine Gerade von zwei parallelen Geraden geschnitten, so haben die
+  sogenannten ``Z-Winkel'' das gleiche Mass: \(\alpha=\beta\).
+  \tcblower
+  \begin{tikzpicture}[rotate=-22,xslant=0.12]
+    \filldraw[fill=green!15,draw=green!50!black]
+    (0,1.4) -- (0,0.83) arc (-90:0:0.57) -- cycle;
+    \filldraw[fill=green!15,draw=green!50!black]
+    (0,0) -- (0,0.57) arc (90:180:0.57) -- cycle;
+    \draw (-1.45,1.4) -- (1.45,1.4) (-1.45,0) -- (1.45,0);
+    \draw (0,-0.4) -- (0,1.8);
+    \node at (0.255,1.145) {\(\alpha\)};
+    \node at (-0.255,0.255) {\(\beta\)};
+  \end{tikzpicture}
+\end{satz}
+
+\textbf{Begründung:} Der Scheitelwinkel von \(\alpha\) bildet mit \(\beta\)
+einen ``F-Winkel''. Wegen Grundsatz 1 und 2 gilt dann \(\alpha=\beta\).
+
+In der Folge werden wir viele geometrische Fragestellungen auf diese drei
+Grundsätze und den sogenannten Kongruenzsätzen (siehe später) zurückführen.
+
+Damit man Winkel miteinander vergleichen kann, ist es sinnvoll eine Masseinheit
+einzuführen. Nun gibt es aber viele verschiedene Anwendungsgebiete, in denen es
+wichtig ist, Winkel zu messen. In diesen Anwendungsgebieten haben sich
+unterschiedliche Masseinheiten für Winkel entwickelt – genauso, wie man Längen
+in Meter, Meilen, Seemeilen oder Inches angeben kann, werden Winkel im Gradmass,
+Bogenmass, Zeitmass, Neugradmass, Strichmass, Perzentilmass und weitere angegeben.
+
+Sie werden vor allem das Gradmass kennen:
+
+\noindent
+\begin{minipage}{0.29\linewidth}
+  \centering
+  \begin{tikzpicture}
+    \draw (0,0) circle [radius=0.77];
+    \draw (0,0) -- (2.6,0);
+    \node at (0,0.35) {\(360^\circ\)};
+  \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.67\linewidth}
+  Vermutlich hat das Gradmass seinen Ursprung in der Astronomie.
+  \begin{definition}{Vollwinkel}{vollwinkel}
+    Der Vollwinkel misst \(360^\circ\).
+  \end{definition}
+\end{minipage}
+
+\noindent
+\begin{minipage}{0.29\linewidth}
+  \centering
+  \begin{tikzpicture}
+    \pgfmathsetmacro{\sektorwinkel}{360/7}
+    \filldraw[fill=green!15,draw=green!50!black]
+    (0,0) -- (-12:0.7) arc (-12:{-12+\sektorwinkel}:0.7) -- cycle;
+    \foreach \strahl in {0,...,6} {
+        \draw[dashed] (0,0) -- ({-12+\strahl*\sektorwinkel}:1.48);
+      }
+    \draw (0,0) -- ({-12+\sektorwinkel}:1.48);
+    \node at ({-12+\sektorwinkel/2}:0.46) {\(\alpha\)};
+  \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.67\linewidth}
+  Alle anderen Winkel werden ins Verhältnis zum Vollwinkel gesetzt.
+
+  Der Winkel im Bild links passt genau sieben Mal in den Vollwinkel.
+  Sein Gradmass ist somit \(\alpha=\frac{360^\circ}{7}\approx 51.428571^\circ\).
+
+  Mit dieser Methode wird jedem Winkel ein Gradmass zugeordnet.
+\end{minipage}
+
+Aus den Grundsätzen können wir bereits erste Folgerungen ziehen:
+
+\begin{satz}{Winkelsumme im Dreieck}{winkelsumme}
+  Die Winkelsumme in einem Dreieck beträgt \(180^\circ\).
+\end{satz}
+
+\textbf{Beweis}\footnote{Man merke: Unter einem Beweis verstehen die Mathematiker
+  das Zurückführen auf die Grundsätze.}\textbf{:} (wird in der Klasse erarbeitet)
+
+\begin{flushright}
+  \begin{tikzpicture}
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4,0);
+    \coordinate (C) at (3.45,2.45);
+    \pgfmathanglebetweenpoints{\pgfpointanchor{A}{center}}{\pgfpointanchor{C}{center}}
+    \let\winkelA\pgfmathresult
+    \pgfmathanglebetweenpoints{\pgfpointanchor{B}{center}}{\pgfpointanchor{C}{center}}
+    \let\winkelB\pgfmathresult
+    \fill[orange!10] (A) -- (B) -- (C) -- cycle;
+    \filldraw[fill=green!15,draw=green!50!black]
+    (A) -- (0:0.78) arc (0:\winkelA:0.78) -- cycle;
+    \begin{scope}[shift={(B)}]
+      \filldraw[fill=green!15,draw=green!50!black]
+      (0,0) -- (\winkelB:0.78) arc (\winkelB:180:0.78) -- cycle;
+      \node at ({(\winkelB+180)/2}:0.5) {\(\beta\)};
+    \end{scope}
+    \begin{scope}[shift={(C)}]
+      \filldraw[fill=green!15,draw=green!50!black]
+      (0,0) -- ({180+\winkelA}:0.78)
+      arc ({180+\winkelA}:{180+\winkelB}:0.78) -- cycle;
+      \node at ({180+(\winkelA+\winkelB)/2}:0.5) {\(\gamma\)};
+    \end{scope}
+    \node at ({\winkelA/2}:0.52) {\(\alpha\)};
+    \draw[orange!70!black] (A) -- (B) -- (C) -- cycle;
+    \foreach \ecke in {A,B,C} {
+        \fill[blue!70!black] (\ecke) circle [radius=1.3pt];
+      }
+  \end{tikzpicture}
+\end{flushright}
+
+\begin{ueb}{Winkel und Innenwinkelsummen}{winkel-und-innenwinkelsummen}
+  \begin{enumerate}
+    \item Ein Winkel \(\alpha\) ist
+          \begin{tasks}(4)
+            \task doppelt
+            \task dreimal
+            \task halb
+            \task 17-mal
+          \end{tasks}
+          so gross wie sein Nebenwinkel \(\alpha^\ast\). Bestimmen Sie \(\alpha\) und \(\alpha^\ast\).
+
+          \begin{center}
+            \begin{tikzpicture}
+              \draw (0.65,0) arc (0:55:0.65);
+              \draw (55:0.65) arc (55:180:0.65);
+              \draw (-1.9,0) -- (1.9,0) (0,0) -- (55:1.5);
+              \node at (27.5:0.96) {\(\alpha\)};
+              \node at (117.5:0.96) {\(\alpha^\ast\)};
+            \end{tikzpicture}
+          \end{center}
+
+    \item Ein Winkel \(\alpha\) ist um
+          \begin{tasks}(3)
+            \task \(10^\circ\) grösser
+            \task \(10^\circ\) kleiner
+            \task \(90^\circ\) grösser
+          \end{tasks}
+          als sein Nebenwinkel \(\alpha^\ast\). Bestimmen Sie \(\alpha\) und \(\alpha^\ast\).
+
+    \item Bestimmen Sie die Winkel \(\varphi\) und \(\psi\).
+          Die mit \(w\) bezeichneten Geraden sind Winkelhalbierende.
+
+          \begin{center}
+            \resizebox{0.98\linewidth}{!}{%
+              \begin{tikzpicture}[line cap=round,line join=round]
+                \draw [shift={(2.44,2.92)},line width=0.8pt] (0,0) -- (-126.870:0.411) arc (-126.870:-36.870:0.411) -- cycle;
+                \draw [shift={(13.232,1)},line width=0.8pt] (0,0) -- (90:0.411) arc (90:180:0.411) -- cycle;
+                \draw [shift={(3.430,2.177)},line width=0.8pt] (0,0) -- (-36.870:0.616) arc (-36.870:78.583:0.616) -- cycle;
+                \draw [shift={(13.232,2.017)},line width=0.8pt] (0,0) -- (89.998:0.753) arc (89.998:150.084:0.753) -- cycle;
+                \draw [shift={(8,1)},line width=0.8pt] (0,0) -- (0:0.890) arc (0:30.168:0.890) -- cycle;
+                \draw [shift={(1,1)},line width=0.8pt] (0,0) -- (0:0.753) arc (0:53.130:0.753) -- cycle;
+                \draw [shift={(5,1)},line width=0.8pt] (0,0) -- (104.036:0.753) arc (104.036:180:0.753) -- cycle;
+                \draw [shift={(13.232,4.041)},line width=0.8pt] (0,0) -- (-149.832:0.411) arc (-149.832:-59.832:0.411) -- cycle;
+                \draw [line width=0.8pt] (1,1)-- (5,1);
+                \draw [line width=0.8pt] (5,1)-- (4,5);
+                \draw [line width=0.8pt] (4,5)-- (1,1);
+                \draw [line width=0.8pt] (8,1)-- (15,1);
+                \draw [line width=0.8pt] (15,1)-- (13.232,4.041);
+                \draw [line width=0.8pt] (13.232,4.041)-- (8,1);
+                \fill[line width=0.8pt] (2.474,2.681) circle (0.014);
+                \fill[line width=0.8pt] (13.061,1.171) circle (0.014);
+                \fill[line width=0.8pt] (13.170,3.808) circle (0.014);
+                \draw [line width=0.4pt] (5,1)-- (2.44,2.92);
+                \draw [line width=0.4pt] (3.030,0.198)-- (4,5);
+                \draw [line width=0.4pt] (13.232,1)-- (13.232,4.041);
+                \draw [line width=0.4pt] (10.712,3.467)-- (15,1);
+                \begin{scope}[font=\scriptsize]
+                  \draw[color=black] (3.8,2.279) node {\(\varphi\)};
+                  \draw[color=black] (13,2.389) node {\(\psi\)};
+                  \draw[color=black] (8.65,1.15) node {\(22^\circ\)};
+                  \draw[color=black] (1.448,1.2) node {\(59^\circ\)};
+                  \draw[color=black] (4.530,1.2) node {\(83^\circ\)};
+                  \draw[color=black] (3.65,3.909) node {\(w\)};
+                  \draw[color=black] (11.856,2.635) node {\(w\)};
+                \end{scope}
+              \end{tikzpicture}%
+            }
+          \end{center}
+
+    \item Bestimmen Sie die Innenwinkelsumme eines einfachen Vielecks.
+          Begründen Sie Ihre Ergebnisse.
+          \begin{tasks}(3)
+            \task Viereck
+            \task Fünfeck
+            \task \(n\)-Eck (\(n\geq 3\))
+          \end{tasks}
+  \end{enumerate}
+\end{ueb}
+
+\clearpage
+\subsection*{Kurzlösungen}
+
+\begin{enumerate}
+  \item \((\alpha,\alpha^\ast)\)
+        \begin{tasks}(4)
+          \task \((120^\circ,60^\circ)\)
+          \task \((135^\circ,45^\circ)\)
+          \task \((60^\circ,120^\circ)\)
+          \task \((170^\circ,10^\circ)\)
+        \end{tasks}
+
+  \item \((\alpha,\alpha^\ast)\)
+        \begin{tasks}(3)
+          \task \((95^\circ,85^\circ)\)
+          \task \((85^\circ,95^\circ)\)
+          \task \((135^\circ,45^\circ)\)
+        \end{tasks}
+
+  \item \(\varphi=109^\circ\), \(\psi=56^\circ\).
+
+  \item
+        \begin{tasks}(3)
+          \task \(360^\circ\)
+          \task \(540^\circ\)
+          \task \((n-2)\cdot180^\circ\)
+        \end{tasks}
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsection{Kongruenz - Einführung}
+
+\begin{center}
+  \begin{tikzpicture}[scale=0.85,line cap=round,line join=round]
+    \fill[brown!10] (1,1) -- (1,4) -- (3,5) -- (4,3) -- (3,2) -- (4,1) -- cycle;
+    \fill[brown!10] (10,3) -- (7.5195,1.3126) -- (5.5678,2.4038) -- (6.6590,4.3556) -- (8.0483,4.0912) -- (8.3126,5.4805) -- cycle;
+    \draw [line width=2pt,green!50!black] (1,1)-- (1,4);
+    \draw [line width=2pt,blue] (1,4)-- (3,5);
+    \draw [line width=2pt,violet] (3,5)-- (4,3);
+    \draw [line width=2pt,magenta] (4,3)-- (3,2);
+    \draw [line width=2pt] (3,2)-- (4,1);
+    \draw [line width=2pt,gray] (4,1)-- (1,1);
+    \draw [line width=2pt,green!50!black] (10,3)-- (7.5195,1.3126);
+    \draw [line width=2pt,blue] (7.5195,1.3126)-- (5.5678,2.4038);
+    \draw [line width=2pt,violet] (5.5678,2.4038)-- (6.6590,4.3556);
+    \draw [line width=2pt,magenta] (6.6590,4.3556)-- (8.0483,4.0912);
+    \draw [line width=2pt] (8.0483,4.0912)-- (8.3126,5.4805);
+    \draw [line width=2pt,gray] (8.3126,5.4805)-- (10,3);
+  \end{tikzpicture}
+\end{center}
+
+\begin{definition}{Kongruenz}{kongruenz}
+  Zwei Figuren \(F_1\) und \(F_2\) heissen \textbf{kongruent} (deckungsgleich),
+  wenn sie durch Translation (Verschiebung), Rotation (Drehung) oder
+  Reflexion (Spiegelung) ineinander übergeführt werden können.
+
+  \textbf{Notation} \(F_1\cong F_2\).
+\end{definition}
+
+\textbf{Bemerkung.} Kongruente Figuren haben gleiche Längen, Winkel,
+Flächeninhalte (eventuell Volumen). Sie haben die gleiche Form und Grösse.
+
+\begin{ueb}{Kongruente Teilfiguren}{kongruente-teilfiguren}
+  Zerlegen Sie jede Figur in vier kongruente Teilfiguren. Die Zerlegungen
+  müssen nicht zwingend entlang der Häuschenkanten verlaufen.
+
+  \begin{center}
+    \begin{tikzpicture}[scale = 0.75, x=0.052\linewidth,y=0.052\linewidth,line join=round]
+      \draw[gray!45,step=0.052\linewidth] (0,0) grid (18,16);
+      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (1,1) -- (7,1) -- (7,5) -- (5,5) -- (5,3) -- (3,3) -- (3,7) -- (1,7) -- cycle;
+      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (10,1) -- (16,1) -- (16,3) -- (14,3) -- (14,5) -- (12,5) -- (12,7) -- (10,7) -- cycle;
+      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (1,9) -- (5,9) -- (5,11) -- (3,11) -- (3,15) -- (1,15) -- cycle;
+      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (6,15) -- (12,15) -- (12,13) -- (10,13) -- (10,9) -- (8,9) -- (8,13) -- (6,13) -- cycle;
+      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (13,13) -- (13,9) -- (17,9) -- (17,15) -- (15,15) -- (15,13) -- cycle;
+    \end{tikzpicture}
+  \end{center}
+\end{ueb}
+
+Bei komplizierten Figuren kann es ziemlich schwierig sein, zu prüfen, ob sie
+kongruent sind. Zum Glück gibt es aber für besonders einfache Figuren – für
+Dreiecke – einfache Kriterien, mit denen man prüfen kann, ob sie kongruent
+sind.
+
+\begin{satz}{Kongruenzsatz SSS}{kongruenzsatz-sss}
+  Zwei Dreiecke, die in den drei Seitenlängen übereinstimmen, sind kongruent.
+\end{satz}
+
+Dieser Satz gehört zu den Grundsätzen, auf welchen wir die Geometrie aufbauen.
+Als solcher können wir ihn also nicht beweisen. Aber die folgende Konstruktion
+zeigt, dass der Satz plausibel ist:
+
+\begin{bsp}{Dreieckskonstruktion aus SSS}{dreieckskonstruktion-sss}
+  \textbf{Zusammen:} Konstruieren Sie ein Dreieck mit den Seiten
+  \(a=5\,\mathrm{cm}\), \(b=7\,\mathrm{cm}\) und \(c=8\,\mathrm{cm}\).
+
+  Wieso sind alle möglichen resultierenden Figuren kongruent?
+  \vspace*{15 cm}
+\end{bsp}
+\clearpage
+
+\begin{LA}{Dreieckskonstruktionen und Kongruenz}{dreieckskonstruktionen-kongruenz}
+  Konstruieren Sie ein Dreieck aus den gegebenen Grössen. Überlegen Sie sich
+  bei jeder Konstruktion, ob alle möglichen resultierenden Figuren kongruent
+  sind. Wenn ja, formulieren Sie einen Kongruenzsatz.
+
+  \begin{tasks}(1)
+    \task \(\alpha=35^\circ,\ c=10\,\mathrm{cm},\ \beta=45^\circ\)
+    \task \(b=7\,\mathrm{cm},\ \gamma=50^\circ,\ a=5\,\mathrm{cm}\)
+    \task \(a=6\,\mathrm{cm},\ b=4\,\mathrm{cm},\ \alpha=30^\circ\)
+    \task \(\alpha=100^\circ,\ \beta=50^\circ,\ \gamma=30^\circ\)
+    \task \(a=6\,\mathrm{cm},\ b=4\,\mathrm{cm},\ \beta=30^\circ\)
+  \end{tasks}
+\end{LA}
+\clearpage
+
+\clearpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Kongruenzsätze und -beweise}
+
+\begin{satz}{Die Kongruenzsätze}{kongruenzsaetze}
+  Zwei Dreiecke sind kongruent, wenn sie
+  \begin{itemize}
+    \item in den drei Seiten übereinstimmen (SSS),
+    \item in einer Seite und den beiden anliegenden Winkeln übereinstimmen (WSW),
+    \item in zwei Seiten und dem eingeschlossenen Winkel übereinstimmen (SWS),
+    \item in zwei Seiten und dem der grösseren Seite gegenüberliegenden Winkel
+          übereinstimmen (SsW).
+  \end{itemize}
+\end{satz}
+
+\textbf{Frage:} Was ist eigentlich mit WWS?
+
+Viele Eigenschaften geometrischer Figuren lassen sich auf die Kongruenzsätze
+zurückführen. Die Mehrheit der folgenden Sätze werden Sie vermutlich schon
+kennen. Im Zentrum dieses Abschnitts steht die Begründung der Sätze mit Hilfe
+der Kongruenzsätze.
+
+\begingroup
+\newcommand{\skizzeBasiswinkel}{%
+  \begin{tikzpicture}
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3.6,0);
+    \coordinate (C) at (1.8,3.6);
+    \pgfmathsetmacro{\basiswinkel}{atan(2)}
+    \fill[orange!10] (A) -- (B) -- (C) -- cycle;
+    \begin{scope}[fill=green!15,draw=green!50!black]
+      \filldraw (A) -- (0:0.55) arc (0:\basiswinkel:0.55) -- cycle;
+      \filldraw (B) -- ++({180-\basiswinkel}:0.55)
+      arc ({180-\basiswinkel}:180:0.55) -- cycle;
+    \end{scope}
+    \draw[orange!70!black] (A) -- node[below] {\(c\)}
+    (B) -- node[right] {\(a\)} (C) -- node[left] {\(b\)} cycle;
+    \node at ({\basiswinkel/2}:0.35) {\(\alpha\)};
+    \path (B) ++({180-\basiswinkel/2}:0.35) node {\(\beta\)};
+    \fill[blue!70!black] (A) circle [radius=1.3pt] node[below left] {\(A\)}
+    (B) circle [radius=1.3pt] node[below right] {\(B\)}
+    (C) circle [radius=1.3pt] node[above] {\(C\)};
+  \end{tikzpicture}%
+}
+
+\begin{satz}{Basiswinkelsatz}{basiswinkelsatz}
+  Wenn ein Dreieck zwei gleich lange Seiten hat (gleichschenklig ist),
+  dann hat es auch zwei gleich grosse Winkel.
+\end{satz}
+
+\textbf{Beweis:} (wird in der Klasse gemacht)
+
+\noindent\skizzeBasiswinkel
+
+\clearpage
+\subsubsection{Die Umkehrung eines Satzes}
+
+Zu jedem mathematischen Satz kann man auch die Umkehrung formulieren,
+indem man die «wenn»- und «dann»-Aussagen vertauscht.
+
+\begin{satz}{Umkehrung des Basiswinkelsatzes}{umkehrung-basiswinkelsatz}
+  Wenn ein Dreieck zwei gleich grosse Winkel hat, dann hat es auch zwei
+  gleich lange Seiten.
+\end{satz}
+
+\textbf{Beweis:} (wird in der Klasse gemacht)
+
+\noindent\skizzeBasiswinkel
+\endgroup
+
+\begin{satz}[sidebyside,righthand width=4.2cm]
+  {Umkehrung von Grundsatz 2}{umkehrung-stufenwinkel}
+  Wird eine Gerade von zwei Geraden im selben Stufenwinkel geschnitten,
+  so sind die beiden Geraden parallel.
+  \tcblower
+  \begin{tikzpicture}[rotate=-22,xslant=0.12]
+    \foreach \hoehe/\winkel in {1.4/\alpha,0/\beta} {
+        \begin{scope}[shift={(0,\hoehe)}]
+          \filldraw[fill=green!15,draw=green!50!black]
+          (0,0) -- (0,-0.57) arc (-90:0:0.57) -- cycle;
+          \node at (-45:0.36) {\(\winkel\)};
+          \draw (-1.45,0) -- (1.45,0);
+        \end{scope}
+      }
+    \draw (0,-0.65) -- (0,1.8);
+  \end{tikzpicture}
+\end{satz}
+
+\textbf{Beweis:} (Widerspruchsbeweis)
+
+\clearpage
+\begin{satz}{Gegenüberliegende Seiten im Parallelogramm}{parallelogramm-seiten}
+  In einem Parallelogramm sind gegenüberliegende Seiten gleich lang.
+\end{satz}
+
+\begin{ueb}{Beweise mit Kongruenzsätzen}{beweise-kongruenzsaetze}
+  \begin{enumerate}
+    \item Beweisen Sie den Satz über die gegenüberliegenden Seiten im Parallelogramm.
+    \item Beweisen Sie: Die Höhe durch die Spitze eines gleichschenkligen
+          Dreiecks halbiert die Basisseite.
+    \item Beweisen Sie: Wenn in einem gleichschenkligen Trapez die kürzere
+          Grundseite \(c\) gleich lang wie die Schenkel \(b\) und \(d\) ist,
+          halbiert die Diagonale \(e\) den Winkel an der längeren Grundseite.
+
+          \begin{center}
+            \begin{tikzpicture}
+              \coordinate (A) at (0,0);
+              \coordinate (D) at (50:3);
+              \path (D) ++(3,0) coordinate (C);
+              \path (C) ++(-50:3) coordinate (B);
+              \fill[orange!10] (A) -- (B) -- (C) -- (D) -- cycle;
+              \filldraw[fill=green!15,draw=green!50!black]
+              (B) -- ++(130:1.15) arc (130:180:1.15) -- cycle;
+              \draw[orange!70!black,thick]
+              (A) -- node[below] {\(a\)}
+              (B) -- node[right] {\(b\)}
+              (C) -- node[above] {\(c\)}
+              (D) -- node[left] {\(d\)} cycle;
+              \draw[dashed,thick] (D) -- node[below left] {\(e\)} (B);
+              \path (B) ++(167.5:0.78) node {\(\varphi\)};
+              \path (B) ++(142.5:0.78) node {\(\psi\)};
+              \fill[blue!70!black]
+              (A) circle [radius=1.5pt] node[above left] {\(A\)}
+              (B) circle [radius=1.5pt] node[right] {\(B\)}
+              (C) circle [radius=1.5pt] node[above right] {\(C\)}
+              (D) circle [radius=1.5pt] node[above left] {\(D\)};
+            \end{tikzpicture}
+          \end{center}
+
+  \end{enumerate}
+\end{ueb}
+\clearpage
+\subsubsection*{Kurzlösungen}
+\begin{enumerate}
+  \item Diagonale einzeichnen und WSW benutzen.
+  \item Hähe einzeichnen und SsW benutzen.
+  \item Gleichschenkliges Dreieck und Z-Winkel benutzen.
+\end{enumerate}
