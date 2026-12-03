@@ -307,7 +307,7 @@ Aus den Grundsätzen können wir bereits erste Folgerungen ziehen:
 
 
 \clearpage
-\subsection{Kongruenz - Einführung}
+\subsection{Kongruenz und Kongruenzsätze}
 
 \begin{center}
   \begin{tikzpicture}[scale=0.85,line cap=round,line join=round]
@@ -339,79 +339,14 @@ Aus den Grundsätzen können wir bereits erste Folgerungen ziehen:
 \textbf{Bemerkung.} Kongruente Figuren haben gleiche Längen, Winkel,
 Flächeninhalte (eventuell Volumen). Sie haben die gleiche Form und Grösse.
 
-\begin{ueb}{Kongruente Teilfiguren}{kongruente-teilfiguren}
-  Zerlegen Sie jede Figur in vier kongruente Teilfiguren. Die Zerlegungen
-  müssen nicht zwingend entlang der Häuschenkanten verlaufen.
+% \begin{ueb}{Kongruente Teilfiguren}{kongruente-teilfiguren}
 
-  \begin{center}
-    \begin{tikzpicture}[scale = 0.75, x=0.052\linewidth,y=0.052\linewidth,line join=round]
-      \draw[gray!45,step=0.052\linewidth] (0,0) grid (18,16);
-      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (1,1) -- (7,1) -- (7,5) -- (5,5) -- (5,3) -- (3,3) -- (3,7) -- (1,7) -- cycle;
-      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (10,1) -- (16,1) -- (16,3) -- (14,3) -- (14,5) -- (12,5) -- (12,7) -- (10,7) -- cycle;
-      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (1,9) -- (5,9) -- (5,11) -- (3,11) -- (3,15) -- (1,15) -- cycle;
-      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (6,15) -- (12,15) -- (12,13) -- (10,13) -- (10,9) -- (8,9) -- (8,13) -- (6,13) -- cycle;
-      \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (13,13) -- (13,9) -- (17,9) -- (17,15) -- (15,15) -- (15,13) -- cycle;
-    \end{tikzpicture}
-  \end{center}
-\end{ueb}
+% \end{ueb}
 
 Bei komplizierten Figuren kann es ziemlich schwierig sein, zu prüfen, ob sie
 kongruent sind. Zum Glück gibt es aber für besonders einfache Figuren – für
 Dreiecke – einfache Kriterien, mit denen man prüfen kann, ob sie kongruent
 sind.
-
-\begin{satz}{Kongruenzsatz SSS}{kongruenzsatz-sss}
-  Zwei Dreiecke, die in den drei Seitenlängen übereinstimmen, sind kongruent.
-\end{satz}
-
-Dieser Satz gehört zu den Grundsätzen, auf welchen wir die Geometrie aufbauen.
-Als solcher können wir ihn also nicht beweisen. Aber die folgende Konstruktion
-zeigt, dass der Satz plausibel ist:
-
-\begin{bsp}{Dreieckskonstruktion aus SSS}{dreieckskonstruktion-sss}
-  \textbf{Zusammen:} Konstruieren Sie ein Dreieck mit den Seiten
-  \(a=5\,\mathrm{cm}\), \(b=7\,\mathrm{cm}\) und \(c=8\,\mathrm{cm}\).
-
-  Wieso sind alle möglichen resultierenden Figuren kongruent?
-  \vspace*{15 cm}
-\end{bsp}
-\clearpage
-
-\begin{LA}{Dreieckskonstruktionen und Kongruenz}{dreieckskonstruktionen-kongruenz}
-  Konstruieren Sie ein Dreieck aus den gegebenen Grössen. Überlegen Sie sich
-  bei jeder Konstruktion, ob alle möglichen resultierenden Figuren kongruent
-  sind. Wenn ja, formulieren Sie einen Kongruenzsatz.
-
-  \begin{tasks}(1)
-    \task \(\alpha=35^\circ,\ c=10\,\mathrm{cm},\ \beta=45^\circ\)
-    \task \(b=7\,\mathrm{cm},\ \gamma=50^\circ,\ a=5\,\mathrm{cm}\)
-    \task \(a=6\,\mathrm{cm},\ b=4\,\mathrm{cm},\ \alpha=30^\circ\)
-    \task \(\alpha=100^\circ,\ \beta=50^\circ,\ \gamma=30^\circ\)
-    \task \(a=6\,\mathrm{cm},\ b=4\,\mathrm{cm},\ \beta=30^\circ\)
-  \end{tasks}
-\end{LA}
-\clearpage
-
-\clearpage
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-\subsection{Kongruenzsätze und -beweise}
 
 \begin{satz}{Die Kongruenzsätze}{kongruenzsaetze}
   Zwei Dreiecke sind kongruent, wenn sie
@@ -424,8 +359,76 @@ zeigt, dass der Satz plausibel ist:
   \end{itemize}
 \end{satz}
 
-\textbf{Frage:} Was ist eigentlich mit WWS?
 
+Diese Sätze gehöen zu den Grundsätzen, auf welchen wir die Geometrie aufbauen.
+Als solche können wir sie also nicht beweisen. Aber die folgende Konstruktion
+zeigt, dass der Satz SSS plausibel ist:
+\clearpage
+\begin{bsp}{Dreieckskonstruktion aus SSS}{dreieckskonstruktion-sss}
+  \textbf{Zusammen:} Konstruieren Sie ein Dreieck mit den Seiten
+  \(a=5\,\mathrm{cm}\), \(b=7\,\mathrm{cm}\) und \(c=8\,\mathrm{cm}\).
+
+  Wieso sind alle möglichen resultierenden Figuren kongruent?
+  \vspace*{19 cm}
+\end{bsp}
+\clearpage
+
+\begin{ueb}{Dreieckskonstruktionen und Kongruenz}{dreieckskonstruktionen-kongruenz}
+  \begin{enumerate}
+    \item  Konstruieren Sie ein Dreieck aus den gegebenen Grössen. Überlegen Sie sich
+          bei jeder Konstruktion, ob alle möglichen resultierenden Figuren kongruent
+          sind. Wenn ja, formulieren Sie einen Kongruenzsatz.
+          \begin{tasks}(1)
+            \task \(\alpha=35^\circ,\ c=10\,\mathrm{cm},\ \beta=45^\circ\)
+            \task \(b=7\,\mathrm{cm},\ \gamma=50^\circ,\ a=5\,\mathrm{cm}\)
+          \end{tasks}
+    \item Was ist eigentlich mit WWS?
+    \item Wieso gibt es keinen Kongruenzsatz WWW?
+    \item Der Satz SsW ist besonders interessant. Wieso ist es entscheidend, dass die längere Seite gegenüber des Winkels liegt? Konstruieren Sie die folgenden Dreiecke:
+          \begin{tasks}
+            \task \(a=6\,\mathrm{cm},\ b=4\,\mathrm{cm},\ \alpha=30^\circ\) (SsW)
+            \task \(a=6\,\mathrm{cm},\ b=4\,\mathrm{cm},\ \beta=30^\circ\) (sSW)
+          \end{tasks}
+    \item
+          Zerlegen Sie jede Figur in vier kongruente Teilfiguren. Die Zerlegungen
+          müssen nicht zwingend entlang der Häuschenkanten verlaufen.
+
+          \begin{center}
+            \begin{tikzpicture}[scale = 0.75, x=0.052\linewidth,y=0.052\linewidth,line join=round]
+              \draw[gray!45,step=0.052\linewidth] (0,0) grid (18,16);
+              \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (1,1) -- (7,1) -- (7,5) -- (5,5) -- (5,3) -- (3,3) -- (3,7) -- (1,7) -- cycle;
+              \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (10,1) -- (16,1) -- (16,3) -- (14,3) -- (14,5) -- (12,5) -- (12,7) -- (10,7) -- cycle;
+              \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (1,9) -- (5,9) -- (5,11) -- (3,11) -- (3,15) -- (1,15) -- cycle;
+              \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (6,15) -- (12,15) -- (12,13) -- (10,13) -- (10,9) -- (8,9) -- (8,13) -- (6,13) -- cycle;
+              \filldraw[fill=black,fill opacity=0.07,draw=black,thick] (13,13) -- (13,9) -- (17,9) -- (17,15) -- (15,15) -- (15,13) -- cycle;
+            \end{tikzpicture}
+          \end{center}
+  \end{enumerate}
+
+
+
+\end{ueb}
+\clearpage
+
+\subsubsection*{Kurzlösungen}
+\begin{enumerate}
+  \item
+        \begin{tasks}(1)
+          \task Seite \(c\) zeichnen, Winkel \(\alpha\) und \(\beta\) an den Endpunkten einzeichnen, Schnittpunkt der Schenkel ist der dritte Eckpunkt.
+          \task Seite \(b\) zeichnen, Winkel \(\gamma\) an einem Endpunkt einzeichnen. Zirkel mit Radius \(a\) im gleichen Endunkt einstechen und mit dem Strahl schneiden. Schnittpunkt ist der dritte Eckpunkt.
+        \end{tasks}
+  \item WWS kann man auf WSW zurückführen, weil der dritte Winkel durch die Winkelsumme im Dreieck bestimmt ist.
+  \item Wenn zwei Dreiecke in den Winkel übereinstimmen können sie verschieden gross sein. Es gibt also keine Kongruenz.
+  \item
+        \begin{tasks}
+          \task Seite \(b\) zeichnen, Winkel \(\alpha\) an einem Endpunkt einzeichnen. Zirkel mit Radius \(a\) im gleichen Endpunkt einstechen und mit dem Strahl schneiden. Schnittpunkt ist der dritte Eckpunkt.
+          \task Seite \(a\) zeichnen, Winkel \(\beta\) an einem Endpunkt einzeichnen. Zirkel mit Radius \(b\) im gleichen Endpunkt einstechen und mit dem Strahl schneiden. Schnittpunkt ist der dritte Eckpunkt. Es gibt in diesem Fall zwei mögliche Schnittpunkte. Also gibt es zwei mögliche Dreiecke mit den gegebenen Grössen.
+        \end{tasks}
+\end{enumerate}
+
+
+\clearpage
+\subsection{Kongruenzbeweise}
 Viele Eigenschaften geometrischer Figuren lassen sich auf die Kongruenzsätze
 zurückführen. Die Mehrheit der folgenden Sätze werden Sie vermutlich schon
 kennen. Im Zentrum dieses Abschnitts steht die Begründung der Sätze mit Hilfe
@@ -462,9 +465,9 @@ der Kongruenzsätze.
 \textbf{Beweis:} (wird in der Klasse gemacht)
 
 \noindent\skizzeBasiswinkel
-
-\clearpage
-\subsubsection{Die Umkehrung eines Satzes}
+\karofeld{10}
+% \clearpage
+\subsubsection*{Die Umkehrung eines Satzes}
 
 Zu jedem mathematischen Satz kann man auch die Umkehrung formulieren,
 indem man die «wenn»- und «dann»-Aussagen vertauscht.
@@ -498,15 +501,43 @@ indem man die «wenn»- und «dann»-Aussagen vertauscht.
 \end{satz}
 
 \textbf{Beweis:} (Widerspruchsbeweis)
-
-\clearpage
-\begin{satz}{Gegenüberliegende Seiten im Parallelogramm}{parallelogramm-seiten}
+\karofeld{7}
+% \clearpage
+\begin{satz}[sidebyside,righthand width=5cm]
+  {Gegenüberliegende Seiten im Parallelogramm}{parallelogramm-seiten}
   In einem Parallelogramm sind gegenüberliegende Seiten gleich lang.
+  \tcblower
+  \centering
+  \begin{tikzpicture}[line cap=round,line join=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2.8,0);
+    \coordinate (D) at (60:1.6);
+    \path (D) ++(2.8,0) coordinate (C);
+    \fill[orange!10] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[orange!70!black,thick]
+    (A) -- (B) (D) -- (C);
+    \draw[blue!70!black,thick]
+    (A) -- (D) (B) -- (C);
+    \foreach \start/\ende in {A/B,D/C} {
+        \path (\start) -- coordinate[midway] (M) (\ende);
+        \draw[orange!70!black,thick] (M) ++(0,-0.12) -- ++(0,0.24);
+      }
+    \foreach \start/\ende in {A/D,B/C} {
+        \path (\start) -- coordinate[pos=0.46] (M) coordinate[pos=0.54] (N) (\ende);
+        \draw[blue!70!black,thick]
+        (M) ++(150:0.12) -- ++(-30:0.24)
+        (N) ++(150:0.12) -- ++(-30:0.24);
+      }
+    \node[below left] at (A) {\(A\)};
+    \node[below right] at (B) {\(B\)};
+    \node[above right] at (C) {\(C\)};
+    \node[above left] at (D) {\(D\)};
+  \end{tikzpicture}
 \end{satz}
 
 \begin{ueb}{Beweise mit Kongruenzsätzen}{beweise-kongruenzsaetze}
   \begin{enumerate}
-    \item Beweisen Sie den Satz über die gegenüberliegenden Seiten im Parallelogramm.
+    \item Beweisen Sie den \Cref{satz:parallelogramm-seiten} über die gegenüberliegenden Seiten im Parallelogramm.
     \item Beweisen Sie: Die Höhe durch die Spitze eines gleichschenkligen
           Dreiecks halbiert die Basisseite.
     \item Beweisen Sie: Wenn in einem gleichschenkligen Trapez die kürzere
